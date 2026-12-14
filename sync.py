@@ -1,7 +1,7 @@
 import json, subprocess
 
-PLAYLIST_ID = "YOUR_PLAYLIST_ID"  # <-- Paste your PL... ID here
-URL = f"https://youtube.com{PLAYLIST_ID}"
+PLAYLIST_ID = "PLebtTzZ3H-x4"  # <-- Paste your PL... ID here
+URL = f"https://youtube.com/playlist?list={PLAYLIST_ID}"
 
 cmd = ["yt-dlp", "--flat-playlist", "--dump-single-json", URL]
 raw = subprocess.check_output(cmd, text=True)

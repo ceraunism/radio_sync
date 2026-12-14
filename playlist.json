@@ -1,14 +1,62 @@
 {
-  "songs": [
-    {
-      "id": "r2JcxHX-8Xc",
-      "title": "Epitaph - Including \"March for No Reason\" and \"Tomorrow and Tomorrow\"",
-      "duration": 527
-    },
-    {
-      "id": "Tu7oq3VNgpY",
-      "title": "Shine On You Crazy Diamond (Pts. 1-5)",
-      "duration": 812
-    }
-  ]
+  "88.4": {
+    "name": "Station One",
+    "songs": [
+      {
+        "id": "r2JcxHX-8Xc",
+        "title": "Epitaph - Including \"March for No Reason\" and \"Tomorrow and Tomorrow\"",
+        "duration": 527
+      },
+      {
+        "id": "Tu7oq3VNgpY",
+        "title": "Shine On You Crazy Diamond (Pts. 1-5)",
+        "duration": 812
+      },
+      {
+        "id": "eapMjtUOR08",
+        "title": "Eye in the Sky (Live)",
+        "duration": 312
+      },
+      {
+        "id": "cF3OWCYLLVQ",
+        "title": "Sultans Of Swing",
+        "duration": 349
+      },
+      {
+        "id": "lJZTgynPGT8",
+        "title": "Riders on the Storm",
+        "duration": 435
+      },
+      {
+        "id": "iXQUu5Dti4g",
+        "title": "Stairway to Heaven (Remaster)",
+        "duration": 483
+      }
+    ]
+  },
+  "94.2": {
+    "name": "Station Two",
+    "songs": [
+      {
+        "id": "j_sG_Juncn8",
+        "title": "Lovers Rock",
+        "duration": 214
+      },
+      {
+        "id": "BoKPa1wXAAQ",
+        "title": "Something About You",
+        "duration": 154
+      },
+      {
+        "id": "qU9mHegkTc4",
+        "title": "505",
+        "duration": 254
+      },
+      {
+        "id": "1E2ihUl6ed4",
+        "title": "Bad Habit",
+        "duration": 233
+      }
+    ]
+  }
 }

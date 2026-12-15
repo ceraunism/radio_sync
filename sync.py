@@ -421,7 +421,7 @@ async def build_all():
         shutil.rmtree(AUDIO_ROOT)
     AUDIO_ROOT.mkdir(parents=True, exist_ok=True)
 
-        try:
+    try:
         custom_repeat = max(0, int(os.environ.get("CUSTOM_REPEAT", "0") or 0))
     except ValueError:
         custom_repeat = 0

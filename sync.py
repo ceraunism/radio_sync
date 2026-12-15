@@ -96,74 +96,94 @@ def load_existing_songs(freq: str) -> list[dict]:
         return []
 
 
+def extract_interaction_text(interaction) -> str:
+    txt = getattr(interaction, "output_text", None)
+    if txt:
+        return txt.strip()
+    for step in getattr(interaction, "steps", None) or []:
+        if getattr(step, "type", None) == "model_output":
+            for blk in getattr(step, "content", None) or []:
+                if getattr(blk, "text", None):
+                    txt = (txt or "") + blk.text
+    if txt:
+        return txt.strip()
+    for out in getattr(interaction, "outputs", None) or []:
+        if getattr(out, "text", None):
+            return out.text.strip()
+    return ""
+
+
 def generate_absurd_scripts(station_name: str, freq: str, count: int) -> list[dict]:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         print("ERROR: GEMINI_API_KEY secret is empty; skipping AI talk generation.")
         return []
 
-    try:
-        from google import genai
-        from google.genai import types
-        from pydantic import BaseModel, Field
+    from google import genai
+    from pydantic import BaseModel, Field
 
-        class Segment(BaseModel):
-            label: str = Field(
-                description="Short uppercase radio tag: CIVIC BULLETIN, WEATHER DESK, TRAFFIC, PUBLIC NOTICE, LOST AND FOUND, LATE HOST, or STATION IDENT"
-            )
-            lines: list[str] = Field(
-                description="2 to 4 short complete sentences spoken on air."
-            )
-
-        class SegmentBatch(BaseModel):
-            segments: list[Segment]
-
-        prompt = f"""You are the late-night broadcast writer for an eccentric FM radio station called "{station_name}" ({freq} FM).
-Write {count} completely distinct short spoken radio segments (each 2 to 4 sentences long, roughly 10-20 seconds when read aloud).
-
-Tone & style:
-- Deadpan, earnest, completely straight-faced radio announcer / civic newsreader voice.
-- Absurd, surreal, weirdly bureaucratic non-sequiturs that make a listener freeze and think "wait, what did I just hear?".
-- Treat completely impossible or nonsensical situations as mundane everyday public notices, minor municipal decrees, surreal weather phenomena, strange traffic detours, weird lost-and-found bulletins, or baffling listener dedications.
-- NEVER explain the joke, NEVER laugh or wink, NEVER break character, NEVER use hashtags, emojis, or internet slang.
-- Every segment must explore a completely different bizarre premise and use plain ASCII punctuation.
-- Keep sentences crisp and natural to read aloud."""
-
-        client = genai.Client(api_key=api_key)
-        response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=SegmentBatch,
-                temperature=1.1,
-            ),
+    class Segment(BaseModel):
+        label: str = Field(
+            description="Short uppercase radio tag: CIVIC BULLETIN, WEATHER DESK, TRAFFIC, PUBLIC NOTICE, LOST AND FOUND, LATE HOST, or STATION IDENT"
+        )
+        lines: list[str] = Field(
+            description="2 to 4 short complete sentences spoken on air."
         )
 
-        raw_segments = []
-        if response.parsed and getattr(response.parsed, "segments", None):
-            raw_segments = [
-                {"label": s.label, "lines": s.lines}
-                for s in response.parsed.segments
-            ]
-        elif response.text:
-            raw_segments = json.loads(response.text).get("segments", [])
+    class SegmentBatch(BaseModel):
+        segments: list[Segment]
 
-        out = []
-        for seg in raw_segments[:count]:
-            lines = [clean_ascii(l) for l in seg.get("lines", []) if clean_ascii(l)]
-            if lines:
-                out.append(
-                    {
-                        "label": clean_ascii(seg.get("label", "ON AIR")).upper()[:24] or "ON AIR",
-                        "lines": lines,
-                    }
-                )
-        print(f"Generated {len(out)} AI scripts for {freq} FM.")
-        return out
-    except Exception as exc:
-        print(f"Gemini script generation failed for {freq}: {exc}")
-        return []
+    sys_instruction = (
+        "You are the late-night broadcast writer for an eccentric FM radio station. "
+        "Write completely deadpan, earnest, straight-faced radio announcer segments featuring "
+        "absurd, surreal, weirdly bureaucratic non-sequiturs that make listeners freeze and wonder what they just heard. "
+        "Treat impossible or nonsensical situations as mundane municipal decrees, weather alerts, traffic detours, "
+        "lost-and-found notices, or baffling listener dedications. "
+        "Never explain the joke, never wink, never use emojis or hashtags, and use plain ASCII punctuation."
+    )
+    prompt = (
+        f'Generate {count} completely distinct short radio segments for "{station_name}" ({freq} FM). '
+        "Each segment must have 2 to 4 crisp sentences (about 10-20 seconds read aloud) on an unrelated bizarre premise."
+    )
+
+    client = genai.Client(api_key=api_key)
+    schema = SegmentBatch.model_json_schema()
+
+    for model_name in ("gemini-4-hydrogen", "gemini-3.5-flash-lite"):
+        try:
+            interaction = client.interactions.create(
+                model=model_name,
+                input=prompt,
+                system_instruction=sys_instruction,
+                store=False,
+                response_format={
+                    "type": "text",
+                    "mime_type": "application/json",
+                    "schema": schema,
+                },
+            )
+            raw_text = extract_interaction_text(interaction)
+            if not raw_text:
+                raise ValueError("Empty response from Interactions API")
+
+            parsed = SegmentBatch.model_validate_json(raw_text)
+            out = []
+            for seg in parsed.segments[:count]:
+                lines = [clean_ascii(l) for l in seg.lines if clean_ascii(l)]
+                if lines:
+                    out.append(
+                        {
+                            "label": clean_ascii(seg.label).upper()[:24] or "ON AIR",
+                            "lines": lines,
+                        }
+                    )
+            if out:
+                print(f"Generated {len(out)} AI scripts for {freq} FM using {model_name}.")
+                return out
+        except Exception as exc:
+            print(f"Gemini ({model_name}) failed for {freq}: {exc}")
+
+    return []
 
 
 async def synthesize_segment(
@@ -282,7 +302,8 @@ async def build_all():
                 }
                 if is_custom and seg.get("is_bulletin") and bulletin is None:
                     bulletin = {**item, "id": str(ts), "at": ts}
-                talk_items.append(item)
+                else:
+                    talk_items.append(item)
             except Exception as exc:
                 print(f"TTS failed for {freq} #{idx}: {exc}")
 

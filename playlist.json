@@ -1069,17 +1069,22 @@
       "type": "talk",
       "label": "MATTHEW",
       "title": "MATTHEW",
-      "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797368164",
-      "duration": 8.93,
+      "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797369587",
+      "duration": 8.18,
       "cues": [
         [
-          0.0,
-          8.93,
-          "\u0906\u091c \u092e\u0948\u0928\u0947 \u090f\u0915 \u0915\u093f\u0924\u093e\u092c \u092a\u095d\u0940\u0964 i am surprised \u0915\u0948\u0938\u0947 \u090f\u0915 \u0936\u092c\u094d\u0926 itna jyada \u0907\u092e\u094b\u0936\u0902\u0938 \u0915\u0948\u0930\u0940 \u0915\u0930 \u0938\u0915\u0924\u093e Hai"
+          0.05,
+          2.28,
+          "\u0906\u091c \u092e\u0948\u0928\u0947 \u090f\u0915 \u0915\u093f\u0924\u093e\u092c \u092a\u095d\u0940"
+        ],
+        [
+          2.28,
+          8.11,
+          "i am surprised \u0915\u0948\u0938\u0947 \u090f\u0915 \u0936\u092c\u094d\u0926 itna jyada \u0907\u092e\u094b\u0936\u0902\u0938 \u0915\u0948\u0930\u0940 \u0915\u0930 \u0938\u0915\u0924\u093e Hai"
         ]
       ],
-      "id": "1797368164",
-      "at": 1797368164
+      "id": "1797369587",
+      "at": 1797369587
     }
   },
   "94.2": {
@@ -3028,17 +3033,22 @@
       "type": "talk",
       "label": "MATTHEW",
       "title": "MATTHEW",
-      "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797368164",
-      "duration": 6.86,
+      "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797369587",
+      "duration": 8.18,
       "cues": [
         [
-          0.0,
-          6.86,
-          "\u0906\u091c \u092e\u0948\u0928\u0947 \u090f\u0915 \u0915\u093f\u0924\u093e\u092c \u092a\u095d\u0940\u0964 i am surprised \u0915\u0948\u0938\u0947 \u090f\u0915 \u0936\u092c\u094d\u0926 itna jyada \u0907\u092e\u094b\u0936\u0902\u0938 \u0915\u0948\u0930\u0940 \u0915\u0930 \u0938\u0915\u0924\u093e Hai"
+          0.05,
+          2.59,
+          "\u0906\u091c \u092e\u0948\u0928\u0947 \u090f\u0915 \u0915\u093f\u0924\u093e\u092c \u092a\u095d\u0940"
+        ],
+        [
+          2.59,
+          8.18,
+          "i am surprised \u0915\u0948\u0938\u0947 \u090f\u0915 \u0936\u092c\u094d\u0926 itna jyada \u0907\u092e\u094b\u0936\u0902\u0938 \u0915\u0948\u0930\u0940 \u0915\u0930 \u0938\u0915\u0924\u093e Hai"
         ]
       ],
-      "id": "1797368164",
-      "at": 1797368164
+      "id": "1797369587",
+      "at": 1797369587
     }
   }
 }

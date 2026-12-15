@@ -5312,7 +5312,23 @@
           ]
         ]
       }
-    ]
+    ],
+    "bulletin": {
+      "type": "talk",
+      "label": "FROM THE DESK",
+      "title": "FROM THE DESK",
+      "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797356833",
+      "duration": 7.51,
+      "cues": [
+        [
+          0.05,
+          7.43,
+          "death is inevitable \ud83d\ude01\ud83d\ude00 \ud83c\udf80 kikikikiki haha lol"
+        ]
+      ],
+      "id": "1797356833",
+      "at": 1797356833
+    }
   },
   "94.2": {
     "name": "Station Two",
@@ -7261,6 +7277,22 @@
         "title": "death bed (coffee for your head)",
         "duration": 174
       }
-    ]
+    ],
+    "bulletin": {
+      "type": "talk",
+      "label": "FROM THE DESK",
+      "title": "FROM THE DESK",
+      "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797356833",
+      "duration": 4.22,
+      "cues": [
+        [
+          0.0,
+          4.22,
+          "death is inevitable \ud83d\ude01\ud83d\ude00 \ud83c\udf80 kikikikiki haha lol"
+        ]
+      ],
+      "id": "1797356833",
+      "at": 1797356833
+    }
   }
 }

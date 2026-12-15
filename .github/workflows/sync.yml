@@ -1,8 +1,33 @@
 name: Sync YouTube Playlist
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '0 */3 * * *'
   workflow_dispatch:
+    inputs:
+      custom_text:
+        description: 'Custom broadcast message (optional - leave blank for AI-only sync)'
+        required: false
+        default: ''
+        type: string
+      custom_label:
+        description: 'Flip-dot label for your message (e.g. FROM THE DESK)'
+        required: false
+        default: 'FROM THE DESK'
+        type: string
+      custom_station:
+        description: 'Target station for custom message'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - '88.4'
+          - '94.2'
+      fast_broadcast:
+        description: 'Skip YouTube re-scan (pushes custom message in ~10s)'
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   sync:
@@ -14,11 +39,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install yt-dlp
-      - run: python sync.py
+      - run: pip install yt-dlp google-genai edge-tts mutagen pydantic
+      - name: Run sync & commentary generator
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CUSTOM_TEXT: ${{ github.event.inputs.custom_text }}
+          CUSTOM_LABEL: ${{ github.event.inputs.custom_label }}
+          CUSTOM_STATION: ${{ github.event.inputs.custom_station }}
+          FAST_BROADCAST: ${{ github.event.inputs.fast_broadcast }}
+        run: python sync.py
       - run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
-          git add playlist.json
-          git diff --staged --quiet || git commit -m "Update playlist.json"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add playlist.json audio
+          git diff --staged --quiet || git commit -m "Update playlist.json and audio segments"
           git push

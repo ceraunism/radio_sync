@@ -573,10 +573,40 @@
         "duration": 185
       },
       {
+        "type": "talk",
+        "label": "FROM THE DESK",
+        "title": "FROM THE DESK",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797373304",
+        "duration": 3.05,
+        "cues": [
+          [
+            0.05,
+            2.98,
+            "i love you bloody bastard you my rascal"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
         "type": "song",
         "id": "bZ4uGV6Goy0",
         "title": "You Really Got Me",
         "duration": 134
+      },
+      {
+        "type": "talk",
+        "label": "FROM THE DESK",
+        "title": "FROM THE DESK",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797373304",
+        "duration": 3.05,
+        "cues": [
+          [
+            0.05,
+            2.98,
+            "i love you bloody bastard you my rascal"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "song",
@@ -585,16 +615,61 @@
         "duration": 192
       },
       {
+        "type": "talk",
+        "label": "FROM THE DESK",
+        "title": "FROM THE DESK",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797373304",
+        "duration": 3.05,
+        "cues": [
+          [
+            0.05,
+            2.98,
+            "i love you bloody bastard you my rascal"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
         "type": "song",
         "id": "5iiCwKcklto",
         "title": "Oh, Pretty Woman",
         "duration": 180
       },
       {
+        "type": "talk",
+        "label": "FROM THE DESK",
+        "title": "FROM THE DESK",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797373304",
+        "duration": 3.05,
+        "cues": [
+          [
+            0.05,
+            2.98,
+            "i love you bloody bastard you my rascal"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
         "type": "song",
         "id": "_9pIMi5JPPE",
         "title": "Blossom Lady",
         "duration": 215
+      },
+      {
+        "type": "talk",
+        "label": "FROM THE DESK",
+        "title": "FROM THE DESK",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797373304",
+        "duration": 3.05,
+        "cues": [
+          [
+            0.05,
+            2.98,
+            "i love you bloody bastard you my rascal"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "song",
@@ -1069,17 +1144,17 @@
       "type": "talk",
       "label": "FROM THE DESK",
       "title": "FROM THE DESK",
-      "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797373159",
-      "duration": 1.87,
+      "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797373304",
+      "duration": 3.05,
       "cues": [
         [
           0.05,
-          1.64,
-          "test let me get in the zone"
+          2.98,
+          "i love you bloody bastard you my rascal"
         ]
       ],
-      "id": "1797373159",
-      "at": 1797373159
+      "id": "1797373304",
+      "at": 1797373304
     }
   },
   "94.2": {
@@ -1980,10 +2055,40 @@
         "duration": 213
       },
       {
+        "type": "talk",
+        "label": "FROM THE DESK",
+        "title": "FROM THE DESK",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797373304",
+        "duration": 3.0,
+        "cues": [
+          [
+            0.05,
+            2.94,
+            "i love you bloody bastard you my rascal"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
         "type": "song",
         "id": "_lYA3i3QkWM",
         "title": "A Pearl",
         "duration": 157
+      },
+      {
+        "type": "talk",
+        "label": "FROM THE DESK",
+        "title": "FROM THE DESK",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797373304",
+        "duration": 3.0,
+        "cues": [
+          [
+            0.05,
+            2.94,
+            "i love you bloody bastard you my rascal"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "song",
@@ -1992,16 +2097,61 @@
         "duration": 305
       },
       {
+        "type": "talk",
+        "label": "FROM THE DESK",
+        "title": "FROM THE DESK",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797373304",
+        "duration": 3.0,
+        "cues": [
+          [
+            0.05,
+            2.94,
+            "i love you bloody bastard you my rascal"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
         "type": "song",
         "id": "shg2kcAiWvk",
         "title": "Liquid Smooth",
         "duration": 170
       },
       {
+        "type": "talk",
+        "label": "FROM THE DESK",
+        "title": "FROM THE DESK",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797373304",
+        "duration": 3.0,
+        "cues": [
+          [
+            0.05,
+            2.94,
+            "i love you bloody bastard you my rascal"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
         "type": "song",
         "id": "2iF9-LAVcjE",
         "title": "Hard To Explain",
         "duration": 225
+      },
+      {
+        "type": "talk",
+        "label": "FROM THE DESK",
+        "title": "FROM THE DESK",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797373304",
+        "duration": 3.0,
+        "cues": [
+          [
+            0.05,
+            2.94,
+            "i love you bloody bastard you my rascal"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "song",
@@ -3028,17 +3178,17 @@
       "type": "talk",
       "label": "FROM THE DESK",
       "title": "FROM THE DESK",
-      "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797373159",
-      "duration": 2.14,
+      "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797373304",
+      "duration": 3.0,
       "cues": [
         [
           0.05,
-          2.07,
-          "test let me get in the zone"
+          2.94,
+          "i love you bloody bastard you my rascal"
         ]
       ],
-      "id": "1797373159",
-      "at": 1797373159
+      "id": "1797373304",
+      "at": 1797373304
     }
   }
 }

@@ -10,7 +10,10 @@ import wave
 from pathlib import Path
 
 import edge_tts
+from google import genai
+from google.genai import types
 from mutagen.mp3 import MP3
+from pydantic import BaseModel, Field
 
 # ---------------- CONFIG ----------------
 REPO_RAW_BASE = "https://raw.githubusercontent.com/ceraunism/radio_sync/main"
@@ -20,7 +23,7 @@ STATIONS = {
         "playlist_id": "PLebtTzZ3H-x4",
         "gemini_voice": "Charon",
         "style": "Deadpan, calm, dry late-night FM radio broadcaster speaking softly into a studio mic with natural unhurried pauses",
-        "edge_voice": "en-GB-OllieMultilingualNeural",
+        "edge_voice": "en-US-AndrewMultilingualNeural",
         "rate": "-4%",
     },
     "94.2": {
@@ -28,11 +31,11 @@ STATIONS = {
         "playlist_id": "PLAKAKMUXfi18",
         "gemini_voice": "Kore",
         "style": "Understated, earnest, straight-faced civic FM radio newsreader with warm natural pacing and subtle pauses",
-        "edge_voice": "en-US-AndrewMultilingualNeural",
+        "edge_voice": "en-US-BrianMultilingualNeural",
         "rate": "-3%",
     },
 }
-SEGMENTS_PER_STATION = 6
+SEGMENTS_PER_STATION = 5
 SONGS_BETWEEN_TALK = 1
 AUDIO_ROOT = Path("audio")
 PLAYLIST_FILE = Path("playlist.json")
@@ -56,26 +59,6 @@ def clean_ascii(text: str) -> str:
 def split_sentences(text: str) -> list[str]:
     parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", clean_ascii(text)) if p.strip()]
     return parts or [clean_ascii(text)]
-
-
-def fetch_youtube_songs(playlist_id: str) -> list[dict]:
-    url = f"https://youtube.com/playlist?list={playlist_id}"
-    cmd = ["yt-dlp", "--flat-playlist", "--dump-single-json", url]
-    raw = subprocess.check_output(cmd, text=True)
-    data = json.loads(raw)
-    songs = []
-    for entry in data.get("entries", []):
-        if not entry or not entry.get("id") or not entry.get("duration"):
-            continue
-        songs.append(
-            {
-                "type": "song",
-                "id": entry["id"],
-                "title": entry.get("title", "Unknown Track"),
-                "duration": int(entry["duration"]),
-            }
-        )
-    return songs
 
 
 def load_existing_songs(freq: str) -> list[dict]:
@@ -102,6 +85,42 @@ def load_existing_songs(freq: str) -> list[dict]:
         return []
 
 
+def fetch_youtube_songs(freq: str, playlist_id: str) -> list[dict]:
+    url = f"https://youtube.com/playlist?list={playlist_id}"
+    cmd = [
+        "yt-dlp",
+        "--flat-playlist",
+        "--dump-single-json",
+        "--socket-timeout",
+        "15",
+        "--retries",
+        "2",
+        url,
+    ]
+    print(f"[{freq}] Fetching YouTube playlist {playlist_id}...", flush=True)
+    try:
+        raw = subprocess.check_output(cmd, text=True, timeout=45)
+        data = json.loads(raw)
+        songs = []
+        for entry in data.get("entries", []):
+            if not entry or not entry.get("id") or not entry.get("duration"):
+                continue
+            songs.append(
+                {
+                    "type": "song",
+                    "id": entry["id"],
+                    "title": entry.get("title", "Unknown Track"),
+                    "duration": int(entry["duration"]),
+                }
+            )
+        if songs:
+            print(f"[{freq}] Fetched {len(songs)} songs from YouTube.", flush=True)
+            return songs
+    except Exception as exc:
+        print(f"[{freq}] yt-dlp failed/timed out ({exc}); falling back to cached playlist.json.", flush=True)
+    return load_existing_songs(freq)
+
+
 def extract_interaction_text(interaction) -> str:
     txt = getattr(interaction, "output_text", None)
     if txt:
@@ -122,11 +141,8 @@ def extract_interaction_text(interaction) -> str:
 def generate_absurd_scripts(station_name: str, freq: str, count: int) -> list[dict]:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
-        print("ERROR: GEMINI_API_KEY secret is empty; skipping AI talk generation.")
+        print("ERROR: GEMINI_API_KEY secret is empty; skipping AI talk generation.", flush=True)
         return []
-
-    from google import genai
-    from pydantic import BaseModel, Field
 
     class Segment(BaseModel):
         label: str = Field(
@@ -152,7 +168,11 @@ def generate_absurd_scripts(station_name: str, freq: str, count: int) -> list[di
         "Each segment must have 2 to 4 crisp, natural conversational sentences (about 10-18 seconds read aloud) on an unrelated bizarre premise."
     )
 
-    client = genai.Client(api_key=api_key)
+    print(f"[{freq}] Generating {count} AI scripts with gemini-3.5-flash-lite...", flush=True)
+    client = genai.Client(
+        api_key=api_key,
+        http_options=types.HttpOptions(timeout=30_000),
+    )
     schema = SegmentBatch.model_json_schema()
 
     try:
@@ -179,10 +199,10 @@ def generate_absurd_scripts(station_name: str, freq: str, count: int) -> list[di
                         "lines": lines,
                     }
                 )
-        print(f"Generated {len(out)} AI scripts for {freq} FM.")
+        print(f"[{freq}] Generated {len(out)} AI scripts.", flush=True)
         return out
     except Exception as exc:
-        print(f"Gemini script generation failed for {freq}: {exc}")
+        print(f"[{freq}] Gemini script generation failed: {exc}", flush=True)
         return []
 
 
@@ -200,18 +220,8 @@ def proportional_cues(lines: list[str], duration: float) -> list:
 
 
 def synthesize_gemini_tts(
-    text: str, lines: list[str], out_mp3: Path, info: dict
+    text: str, lines: list[str], out_mp3: Path, info: dict, audio_client
 ) -> tuple[float, list] | None:
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        return None
-
-    from google import genai
-
-    audio_client = genai.Client(
-        api_key=api_key,
-        http_options={"api_version": "v1beta"},
-    )
     out_mp3.parent.mkdir(parents=True, exist_ok=True)
     tmp_wav = out_mp3.with_suffix(".wav")
 
@@ -258,15 +268,15 @@ def synthesize_gemini_tts(
                         str(out_mp3),
                     ],
                     check=True,
+                    timeout=20,
                 )
                 tmp_wav.unlink(missing_ok=True)
             else:
-                # Fallback: keep WAV if ffmpeg is unavailable
                 tmp_wav.replace(out_mp3)
 
             return round(duration, 2), proportional_cues(lines, duration)
         except Exception as exc:
-            print(f"Gemini TTS ({model_name}) fallback: {exc}")
+            print(f"  Gemini TTS ({model_name}) failed: {exc}", flush=True)
             tmp_wav.unlink(missing_ok=True)
     return None
 
@@ -275,40 +285,33 @@ async def synthesize_edge_fallback(
     text: str, lines: list[str], out_path: Path, voice: str, rate: str
 ) -> tuple[float, list]:
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        comm = edge_tts.Communicate(text, voice, rate=rate, boundary="SentenceBoundary")
-    except TypeError:
-        comm = edge_tts.Communicate(text, voice, rate=rate)
 
-    cues = []
-    audio_chunks = bytearray()
-    async for chunk in comm.stream():
-        ctype = chunk.get("type")
-        if ctype == "audio":
-            audio_chunks.extend(chunk["data"])
-        elif ctype == "SentenceBoundary":
-            start = chunk["offset"] / 10_000_000.0
-            dur = chunk["duration"] / 10_000_000.0
-            line_txt = clean_ascii(chunk.get("text", ""))
-            if line_txt:
-                cues.append([round(start, 2), round(start + dur, 2), line_txt])
+    async def _run():
+        try:
+            comm = edge_tts.Communicate(text, voice, rate=rate, boundary="SentenceBoundary")
+        except TypeError:
+            comm = edge_tts.Communicate(text, voice, rate=rate)
 
+        cues = []
+        audio_chunks = bytearray()
+        async for chunk in comm.stream():
+            ctype = chunk.get("type")
+            if ctype == "audio":
+                audio_chunks.extend(chunk["data"])
+            elif ctype == "SentenceBoundary":
+                start = chunk["offset"] / 10_000_000.0
+                dur = chunk["duration"] / 10_000_000.0
+                line_txt = clean_ascii(chunk.get("text", ""))
+                if line_txt:
+                    cues.append([round(start, 2), round(start + dur, 2), line_txt])
+        return cues, audio_chunks
+
+    cues, audio_chunks = await asyncio.wait_for(_run(), timeout=20)
     out_path.write_bytes(bytes(audio_chunks))
     duration = float(MP3(str(out_path)).info.length)
     if not cues:
         cues = proportional_cues(lines, duration)
     return round(duration, 2), cues
-
-
-async def synthesize_segment(
-    text: str, lines: list[str], out_path: Path, info: dict
-) -> tuple[float, list]:
-    res = await asyncio.to_thread(synthesize_gemini_tts, text, lines, out_path, info)
-    if res:
-        return res
-    return await synthesize_edge_fallback(
-        text, lines, out_path, info["edge_voice"], info["rate"]
-    )
 
 
 def load_custom_entries(freq: str) -> list[dict]:
@@ -342,7 +345,7 @@ def load_custom_entries(freq: str) -> list[dict]:
                             }
                         )
         except Exception as exc:
-            print(f"Could not read {CUSTOM_NOTES_FILE}: {exc}")
+            print(f"Could not read {CUSTOM_NOTES_FILE}: {exc}", flush=True)
 
     return entries
 
@@ -350,16 +353,27 @@ def load_custom_entries(freq: str) -> list[dict]:
 async def build_all():
     ts = int(time.time())
     fast_mode = os.environ.get("FAST_BROADCAST", "").lower() == "true"
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    audio_client = (
+        genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(api_version="v1beta", timeout=30_000),
+        )
+        if api_key
+        else None
+    )
 
     if AUDIO_ROOT.exists():
         shutil.rmtree(AUDIO_ROOT)
     AUDIO_ROOT.mkdir(parents=True, exist_ok=True)
 
     output = {}
+    gemini_tts_failures = 0
+
     for freq, info in STATIONS.items():
         songs = load_existing_songs(freq) if fast_mode else []
         if not songs:
-            songs = fetch_youtube_songs(info["playlist_id"])
+            songs = fetch_youtube_songs(freq, info["playlist_id"])
 
         custom_raw = load_custom_entries(freq)
         ai_raw = generate_absurd_scripts(info["name"], freq, SEGMENTS_PER_STATION)
@@ -375,24 +389,44 @@ async def build_all():
             rel_path = f"audio/{freq}/{filename}"
             out_path = Path(rel_path)
 
-            try:
-                dur, cues = await synthesize_segment(full_text, lines, out_path, info)
-                if dur <= 0.4:
+            print(f"[{freq}] Synthesizing {idx + 1}/{len(all_scripts)} ({seg['label']})...", flush=True)
+            res = None
+            if audio_client and gemini_tts_failures < 2:
+                try:
+                    res = await asyncio.wait_for(
+                        asyncio.to_thread(synthesize_gemini_tts, full_text, lines, out_path, info, audio_client),
+                        timeout=35,
+                    )
+                except Exception as exc:
+                    print(f"  Gemini TTS timed out/errored: {exc}", flush=True)
+                if res is None:
+                    gemini_tts_failures += 1
+
+            if res is None:
+                try:
+                    res = await synthesize_edge_fallback(
+                        full_text, lines, out_path, info["edge_voice"], info["rate"]
+                    )
+                except Exception as exc:
+                    print(f"  Edge TTS failed for {freq} #{idx}: {exc}", flush=True)
                     continue
-                item = {
-                    "type": "talk",
-                    "label": seg["label"],
-                    "title": seg["label"],
-                    "audio": f"{REPO_RAW_BASE}/{rel_path}?v={ts}",
-                    "duration": dur,
-                    "cues": cues,
-                }
-                if is_custom and seg.get("is_bulletin") and bulletin is None:
-                    bulletin = {**item, "id": str(ts), "at": ts}
-                else:
-                    talk_items.append(item)
-            except Exception as exc:
-                print(f"TTS failed for {freq} #{idx}: {exc}")
+
+            dur, cues = res
+            if dur <= 0.4:
+                continue
+
+            item = {
+                "type": "talk",
+                "label": seg["label"],
+                "title": seg["label"],
+                "audio": f"{REPO_RAW_BASE}/{rel_path}?v={ts}",
+                "duration": dur,
+                "cues": cues,
+            }
+            if is_custom and seg.get("is_bulletin") and bulletin is None:
+                bulletin = {**item, "id": str(ts), "at": ts}
+            else:
+                talk_items.append(item)
 
         mixed = []
         t_idx = 0
@@ -408,7 +442,8 @@ async def build_all():
         output[freq] = station_obj
         print(
             f"Synced {info['name']} ({freq} FM): {len(songs)} songs, "
-            f"{len(talk_items)} talk segments{', +1 live bulletin' if bulletin else ''}."
+            f"{len(talk_items)} talk segments{', +1 live bulletin' if bulletin else ''}.",
+            flush=True,
         )
 
     PLAYLIST_FILE.write_text(json.dumps(output, indent=2), encoding="utf-8")

@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 
 # ---------------- CONFIG ----------------
 REPO_RAW_BASE = "https://raw.githubusercontent.com/ceraunism/radio_sync/main"
+
 STATIONS = {
     "88.4": {
         "name": "Station One",
@@ -35,6 +36,7 @@ STATIONS = {
         "rate": "-3%",
     },
 }
+
 SEGMENTS_PER_STATION = 5
 SONGS_BETWEEN_TALK = 1
 AUDIO_ROOT = Path("audio")
@@ -61,28 +63,32 @@ def split_sentences(text: str) -> list[str]:
     return parts or [clean_ascii(text)]
 
 
-def load_existing_songs(freq: str) -> list[dict]:
+def load_existing_mixed(freq: str) -> list[dict]:
     if not PLAYLIST_FILE.exists():
         return []
     try:
         data = json.loads(PLAYLIST_FILE.read_text(encoding="utf-8"))
         items = data.get(freq, {}).get("songs", [])
-        songs = []
-        for it in items:
-            if it.get("type") == "talk":
-                continue
-            if it.get("id") and it.get("duration"):
-                songs.append(
-                    {
-                        "type": "song",
-                        "id": it["id"],
-                        "title": it.get("title", "Unknown Track"),
-                        "duration": int(it["duration"]),
-                    }
-                )
-        return songs
+        return items if isinstance(items, list) else []
     except Exception:
         return []
+
+
+def load_existing_songs(freq: str) -> list[dict]:
+    songs = []
+    for it in load_existing_mixed(freq):
+        if it.get("type") == "talk":
+            continue
+        if it.get("id") and it.get("duration"):
+            songs.append(
+                {
+                    "type": "song",
+                    "id": it["id"],
+                    "title": it.get("title", "Unknown Track"),
+                    "duration": int(it["duration"]),
+                }
+            )
+    return songs
 
 
 def fetch_youtube_songs(freq: str, playlist_id: str) -> list[dict]:
@@ -258,23 +264,27 @@ def synthesize_gemini_tts(
             wav_bytes = base64.b64decode(out_audio.data)
             tmp_wav.write_bytes(wav_bytes)
             with wave.open(str(tmp_wav), "rb") as wf:
-                duration = wf.getnframes() / float(wf.getframerate())
+                speech_dur = wf.getnframes() / float(wf.getframerate())
 
             if shutil.which("ffmpeg"):
                 subprocess.run(
                     [
                         "ffmpeg", "-y", "-loglevel", "error",
-                        "-i", str(tmp_wav), "-codec:a", "libmp3lame", "-b:a", "64k",
+                        "-i", str(tmp_wav),
+                        "-af", "apad=pad_dur=0.4",
+                        "-codec:a", "libmp3lame", "-b:a", "64k",
                         str(out_mp3),
                     ],
                     check=True,
                     timeout=20,
                 )
                 tmp_wav.unlink(missing_ok=True)
+                duration = float(MP3(str(out_mp3)).info.length)
             else:
                 tmp_wav.replace(out_mp3)
+                duration = speech_dur
 
-            return round(duration, 2), proportional_cues(lines, duration)
+            return round(duration, 2), proportional_cues(lines, speech_dur)
         except Exception as exc:
             print(f"  Gemini TTS ({model_name}) failed: {exc}", flush=True)
             tmp_wav.unlink(missing_ok=True)
@@ -307,10 +317,30 @@ async def synthesize_edge_fallback(
         return cues, audio_chunks
 
     cues, audio_chunks = await asyncio.wait_for(_run(), timeout=20)
-    out_path.write_bytes(bytes(audio_chunks))
-    duration = float(MP3(str(out_path)).info.length)
+    raw_mp3 = out_path.with_suffix(".raw.mp3")
+    raw_mp3.write_bytes(bytes(audio_chunks))
+    speech_dur = float(MP3(str(raw_mp3)).info.length)
+
+    if shutil.which("ffmpeg"):
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error",
+                "-i", str(raw_mp3),
+                "-af", "apad=pad_dur=0.4",
+                "-codec:a", "libmp3lame", "-b:a", "64k",
+                str(out_path),
+            ],
+            check=True,
+            timeout=20,
+        )
+        raw_mp3.unlink(missing_ok=True)
+        duration = float(MP3(str(out_path)).info.length)
+    else:
+        raw_mp3.replace(out_path)
+        duration = speech_dur
+
     if not cues:
-        cues = proportional_cues(lines, duration)
+        cues = proportional_cues(lines, speech_dur)
     return round(duration, 2), cues
 
 
@@ -352,7 +382,11 @@ def load_custom_entries(freq: str) -> list[dict]:
 
 async def build_all():
     ts = int(time.time())
-    fast_mode = os.environ.get("FAST_BROADCAST", "").lower() == "true"
+    has_custom_text = bool(clean_ascii(os.environ.get("CUSTOM_TEXT", "")))
+    fast_mode = os.environ.get("FAST_BROADCAST", "").lower() == "true" or has_custom_text
+    existing_ready = all(bool(load_existing_mixed(f)) for f in STATIONS)
+    bulletin_only = fast_mode and has_custom_text and existing_ready
+
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     audio_client = (
         genai.Client(
@@ -363,7 +397,7 @@ async def build_all():
         else None
     )
 
-    if AUDIO_ROOT.exists():
+    if not bulletin_only and AUDIO_ROOT.exists():
         shutil.rmtree(AUDIO_ROOT)
     AUDIO_ROOT.mkdir(parents=True, exist_ok=True)
 
@@ -371,25 +405,31 @@ async def build_all():
     gemini_tts_failures = 0
 
     for freq, info in STATIONS.items():
-        songs = load_existing_songs(freq) if fast_mode else []
-        if not songs:
-            songs = fetch_youtube_songs(freq, info["playlist_id"])
-
+        existing_mixed = load_existing_mixed(freq)
         custom_raw = load_custom_entries(freq)
-        ai_raw = generate_absurd_scripts(info["name"], freq, SEGMENTS_PER_STATION)
+
+        if bulletin_only:
+            mixed = existing_mixed
+            scripts_to_synth = [(True, c) for c in custom_raw if c.get("is_bulletin")]
+        else:
+            songs = load_existing_songs(freq) if fast_mode else []
+            if not songs:
+                songs = fetch_youtube_songs(freq, info["playlist_id"])
+            ai_raw = generate_absurd_scripts(info["name"], freq, SEGMENTS_PER_STATION)
+            scripts_to_synth = [(True, c) for c in custom_raw] + [(False, a) for a in ai_raw]
+            mixed = None
 
         bulletin = None
         talk_items = []
-        all_scripts = [(True, c) for c in custom_raw] + [(False, a) for a in ai_raw]
 
-        for idx, (is_custom, seg) in enumerate(all_scripts):
+        for idx, (is_custom, seg) in enumerate(scripts_to_synth):
             lines = seg["lines"]
             full_text = " ".join(lines)
             filename = f"{'custom' if is_custom else 'seg'}_{idx:02d}.mp3"
             rel_path = f"audio/{freq}/{filename}"
             out_path = Path(rel_path)
 
-            print(f"[{freq}] Synthesizing {idx + 1}/{len(all_scripts)} ({seg['label']})...", flush=True)
+            print(f"[{freq}] Synthesizing {idx + 1}/{len(scripts_to_synth)} ({seg['label']})...", flush=True)
             res = None
             if audio_client and gemini_tts_failures < 2:
                 try:
@@ -428,21 +468,22 @@ async def build_all():
             else:
                 talk_items.append(item)
 
-        mixed = []
-        t_idx = 0
-        for i, song in enumerate(songs):
-            mixed.append(song)
-            if talk_items and (i + 1) % SONGS_BETWEEN_TALK == 0:
-                mixed.append(talk_items[t_idx % len(talk_items)])
-                t_idx += 1
+        if mixed is None:
+            mixed = []
+            t_idx = 0
+            for i, song in enumerate(songs):
+                mixed.append(song)
+                if talk_items and (i + 1) % SONGS_BETWEEN_TALK == 0:
+                    mixed.append(talk_items[t_idx % len(talk_items)])
+                    t_idx += 1
 
         station_obj = {"name": info["name"], "songs": mixed}
         if bulletin:
             station_obj["bulletin"] = bulletin
         output[freq] = station_obj
         print(
-            f"Synced {info['name']} ({freq} FM): {len(songs)} songs, "
-            f"{len(talk_items)} talk segments{', +1 live bulletin' if bulletin else ''}.",
+            f"Synced {info['name']} ({freq} FM): {len(mixed)} items"
+            f"{', +1 live bulletin' if bulletin else ''}.",
             flush=True,
         )
 

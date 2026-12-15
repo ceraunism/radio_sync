@@ -12,7 +12,6 @@ from mutagen.mp3 import MP3
 
 # ---------------- CONFIG ----------------
 REPO_RAW_BASE = "https://raw.githubusercontent.com/ceraunism/radio_sync/main"
-
 STATIONS = {
     "88.4": {
         "name": "Station One",
@@ -27,9 +26,8 @@ STATIONS = {
         "rate": "-2%",
     },
 }
-
-SEGMENTS_PER_STATION = 7
-SONGS_BETWEEN_TALK = 3
+SEGMENTS_PER_STATION = 12
+SONGS_BETWEEN_TALK = 1
 AUDIO_ROOT = Path("audio")
 PLAYLIST_FILE = Path("playlist.json")
 CUSTOM_NOTES_FILE = Path("custom_notes.json")
@@ -59,7 +57,6 @@ def fetch_youtube_songs(playlist_id: str) -> list[dict]:
     cmd = ["yt-dlp", "--flat-playlist", "--dump-single-json", url]
     raw = subprocess.check_output(cmd, text=True)
     data = json.loads(raw)
-
     songs = []
     for entry in data.get("entries", []):
         if not entry or not entry.get("id") or not entry.get("duration"):
@@ -102,7 +99,7 @@ def load_existing_songs(freq: str) -> list[dict]:
 def generate_absurd_scripts(station_name: str, freq: str, count: int) -> list[dict]:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
-        print("GEMINI_API_KEY not set; skipping AI talk generation.")
+        print("ERROR: GEMINI_API_KEY secret is empty; skipping AI talk generation.")
         return []
 
     try:
@@ -121,8 +118,7 @@ def generate_absurd_scripts(station_name: str, freq: str, count: int) -> list[di
         class SegmentBatch(BaseModel):
             segments: list[Segment]
 
-        prompt = f"""
-You are the late-night broadcast writer for an eccentric FM radio station called "{station_name}" ({freq} FM).
+        prompt = f"""You are the late-night broadcast writer for an eccentric FM radio station called "{station_name}" ({freq} FM).
 Write {count} completely distinct short spoken radio segments (each 2 to 4 sentences long, roughly 10-20 seconds when read aloud).
 
 Tone & style:
@@ -131,8 +127,7 @@ Tone & style:
 - Treat completely impossible or nonsensical situations as mundane everyday public notices, minor municipal decrees, surreal weather phenomena, strange traffic detours, weird lost-and-found bulletins, or baffling listener dedications.
 - NEVER explain the joke, NEVER laugh or wink, NEVER break character, NEVER use hashtags, emojis, or internet slang.
 - Every segment must explore a completely different bizarre premise and use plain ASCII punctuation.
-- Keep sentences crisp and natural to read aloud.
-"""
+- Keep sentences crisp and natural to read aloud."""
 
         client = genai.Client(api_key=api_key)
         response = client.models.generate_content(
@@ -144,17 +139,27 @@ Tone & style:
                 temperature=1.1,
             ),
         )
-        parsed: SegmentBatch = response.parsed
+
+        raw_segments = []
+        if response.parsed and getattr(response.parsed, "segments", None):
+            raw_segments = [
+                {"label": s.label, "lines": s.lines}
+                for s in response.parsed.segments
+            ]
+        elif response.text:
+            raw_segments = json.loads(response.text).get("segments", [])
+
         out = []
-        for seg in parsed.segments[:count]:
-            lines = [clean_ascii(l) for l in seg.lines if clean_ascii(l)]
+        for seg in raw_segments[:count]:
+            lines = [clean_ascii(l) for l in seg.get("lines", []) if clean_ascii(l)]
             if lines:
                 out.append(
                     {
-                        "label": clean_ascii(seg.label).upper()[:24] or "ON AIR",
+                        "label": clean_ascii(seg.get("label", "ON AIR")).upper()[:24] or "ON AIR",
                         "lines": lines,
                     }
                 )
+        print(f"Generated {len(out)} AI scripts for {freq} FM.")
         return out
     except Exception as exc:
         print(f"Gemini script generation failed for {freq}: {exc}")
@@ -172,7 +177,6 @@ async def synthesize_segment(
 
     cues = []
     audio_chunks = bytearray()
-
     async for chunk in comm.stream():
         ctype = chunk.get("type")
         if ctype == "audio":
@@ -200,17 +204,15 @@ async def synthesize_segment(
 
 def load_custom_entries(freq: str) -> list[dict]:
     entries = []
-
     custom_text = clean_ascii(os.environ.get("CUSTOM_TEXT", ""))
     custom_label = clean_ascii(os.environ.get("CUSTOM_LABEL", "FROM THE DESK")).upper() or "FROM THE DESK"
     custom_station = os.environ.get("CUSTOM_STATION", "all").strip()
-
     if custom_text and custom_station in ("all", freq):
         entries.append(
             {
                 "label": custom_label[:24],
                 "lines": split_sentences(custom_text),
-                "pinned_first": True,
+                "is_bulletin": True,
             }
         )
 
@@ -227,7 +229,7 @@ def load_custom_entries(freq: str) -> list[dict]:
                             {
                                 "label": lbl[:24],
                                 "lines": split_sentences(txt),
-                                "pinned_first": bool(note.get("first", False)),
+                                "is_bulletin": False,
                             }
                         )
         except Exception as exc:
@@ -245,7 +247,6 @@ async def build_all():
     AUDIO_ROOT.mkdir(parents=True, exist_ok=True)
 
     output = {}
-
     for freq, info in STATIONS.items():
         songs = load_existing_songs(freq) if fast_mode else []
         if not songs:
@@ -254,10 +255,10 @@ async def build_all():
         custom_raw = load_custom_entries(freq)
         ai_raw = generate_absurd_scripts(info["name"], freq, SEGMENTS_PER_STATION)
 
-        talk_items_first = []
-        talk_items_interleave = []
-
+        bulletin = None
+        talk_items = []
         all_scripts = [(True, c) for c in custom_raw] + [(False, a) for a in ai_raw]
+
         for idx, (is_custom, seg) in enumerate(all_scripts):
             lines = seg["lines"]
             full_text = " ".join(lines)
@@ -279,30 +280,27 @@ async def build_all():
                     "duration": dur,
                     "cues": cues,
                 }
-                if is_custom and seg.get("pinned_first"):
-                    talk_items_first.append(item)
-                else:
-                    talk_items_interleave.append(item)
+                if is_custom and seg.get("is_bulletin") and bulletin is None:
+                    bulletin = {**item, "id": str(ts), "at": ts}
+                talk_items.append(item)
             except Exception as exc:
                 print(f"TTS failed for {freq} #{idx}: {exc}")
 
-        # Interleave talk breaks between songs
         mixed = []
-        mixed.extend(talk_items_first)
         t_idx = 0
         for i, song in enumerate(songs):
             mixed.append(song)
-            if talk_items_interleave and (i + 1) % SONGS_BETWEEN_TALK == 0:
-                mixed.append(talk_items_interleave[t_idx % len(talk_items_interleave)])
+            if talk_items and (i + 1) % SONGS_BETWEEN_TALK == 0:
+                mixed.append(talk_items[t_idx % len(talk_items)])
                 t_idx += 1
 
-        output[freq] = {
-            "name": info["name"],
-            "songs": mixed,
-        }
+        station_obj = {"name": info["name"], "songs": mixed}
+        if bulletin:
+            station_obj["bulletin"] = bulletin
+        output[freq] = station_obj
         print(
             f"Synced {info['name']} ({freq} FM): {len(songs)} songs, "
-            f"{len(talk_items_first) + len(talk_items_interleave)} talk segments."
+            f"{len(talk_items)} talk segments{', +1 live bulletin' if bulletin else ''}."
         )
 
     PLAYLIST_FILE.write_text(json.dumps(output, indent=2), encoding="utf-8")

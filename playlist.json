@@ -9,58 +9,10 @@
         "duration": 527
       },
       {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "Tu7oq3VNgpY",
         "title": "Shine On You Crazy Diamond (Pts. 1-5)",
         "duration": 812
-      },
-      {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -69,58 +21,10 @@
         "duration": 312
       },
       {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "cF3OWCYLLVQ",
         "title": "Sultans Of Swing",
         "duration": 349
-      },
-      {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -129,58 +33,10 @@
         "duration": 435
       },
       {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "iXQUu5Dti4g",
         "title": "Stairway to Heaven (Remaster)",
         "duration": 483
-      },
-      {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -189,58 +45,10 @@
         "duration": 355
       },
       {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "2Vv5pkwpFzk",
         "title": "Here Comes The Sun (2019 Mix)",
         "duration": 186
-      },
-      {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -249,58 +57,10 @@
         "duration": 270
       },
       {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "Eq8ZiZ9xiLw",
         "title": "Have a Cigar",
         "duration": 308
-      },
-      {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -309,58 +69,10 @@
         "duration": 452
       },
       {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "QAo_Ycocl1E",
         "title": "Africa",
         "duration": 296
-      },
-      {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -369,58 +81,10 @@
         "duration": 284
       },
       {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "jEILGYq7eso",
         "title": "Eye In The Sky",
         "duration": 277
-      },
-      {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -429,58 +93,10 @@
         "duration": 239
       },
       {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "12fJAnaif34",
         "title": "I Was Made For Lovin' You",
         "duration": 272
-      },
-      {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -489,58 +105,10 @@
         "duration": 470
       },
       {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "oU6uUEwZ8FM",
         "title": "California Dreamin' (Single Version)",
         "duration": 163
-      },
-      {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -549,58 +117,10 @@
         "duration": 252
       },
       {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "HzdD8kbDzZA",
         "title": "Take on Me",
         "duration": 226
-      },
-      {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -609,58 +129,10 @@
         "duration": 355
       },
       {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "Rly0qaXeSPg",
         "title": "Brain Damage",
         "duration": 227
-      },
-      {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -669,58 +141,10 @@
         "duration": 511
       },
       {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "NZdLPtDLH9U",
         "title": "Dream On",
         "duration": 268
-      },
-      {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -729,58 +153,10 @@
         "duration": 231
       },
       {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "rwzccnhN-iw",
         "title": "Piano Man",
         "duration": 337
-      },
-      {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -789,58 +165,10 @@
         "duration": 147
       },
       {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "4wYd-sqzY-k",
         "title": "Eclipse",
         "duration": 131
-      },
-      {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -849,58 +177,10 @@
         "duration": 256
       },
       {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "o7MlC_Qrmmc",
         "title": "Mother",
         "duration": 335
-      },
-      {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -909,58 +189,10 @@
         "duration": 216
       },
       {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "BLZWkjBXfN8",
         "title": "In the End",
         "duration": 217
-      },
-      {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -969,58 +201,10 @@
         "duration": 603
       },
       {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "4K6cvc27_CE",
         "title": "Wish You Were Here",
         "duration": 335
-      },
-      {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -1029,58 +213,10 @@
         "duration": 293
       },
       {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "y6lfK3bH4z8",
         "title": "November Rain",
         "duration": 537
-      },
-      {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -1089,58 +225,10 @@
         "duration": 293
       },
       {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "pa2j0Bh83ms",
         "title": "Gimme! Gimme! Gimme! (A Man After Midnight)",
         "duration": 293
-      },
-      {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -1149,58 +237,10 @@
         "duration": 285
       },
       {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "YkLLcIKhJ64",
         "title": "Dancing Queen",
         "duration": 231
-      },
-      {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -1209,58 +249,10 @@
         "duration": 233
       },
       {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "e3n4fRYTc94",
         "title": "Any Colour You Like",
         "duration": 207
-      },
-      {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -1269,58 +261,10 @@
         "duration": 255
       },
       {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "MmWt_lpYAIs",
         "title": "Sweet Dreams (Are Made of This)",
         "duration": 218
-      },
-      {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -1329,58 +273,10 @@
         "duration": 254
       },
       {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "bkApuQWCPdM",
         "title": "Hey Jude (Remastered 2009)",
         "duration": 432
-      },
-      {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -1389,58 +285,10 @@
         "duration": 210
       },
       {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "6i96zId9cqM",
         "title": "Another Brick in the Wall, Pt. 3",
         "duration": 75
-      },
-      {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -1449,58 +297,10 @@
         "duration": 414
       },
       {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "4FLjT5V5Hog",
         "title": "Comfortably Numb",
         "duration": 383
-      },
-      {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -1509,58 +309,10 @@
         "duration": 269
       },
       {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "0SYB_ocW6dw",
         "title": "I Talk to the Wind",
         "duration": 366
-      },
-      {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -1569,58 +321,10 @@
         "duration": 352
       },
       {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "z4R5crZylQ0",
         "title": "Knockin' On Heaven's Door",
         "duration": 150
-      },
-      {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -1629,58 +333,10 @@
         "duration": 335
       },
       {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "j1gfAStPNlU",
         "title": "Little Wing",
         "duration": 146
-      },
-      {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -1689,58 +345,10 @@
         "duration": 188
       },
       {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "A__cH65WRvE",
         "title": "Californication",
         "duration": 330
-      },
-      {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -1749,58 +357,10 @@
         "duration": 243
       },
       {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "8901V1M5lDk",
         "title": "Otherside",
         "duration": 256
-      },
-      {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -1809,58 +369,10 @@
         "duration": 226
       },
       {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "acxfOgPWUls",
         "title": "Ticket To Ride (Remastered 2009)",
         "duration": 190
-      },
-      {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -1869,58 +381,10 @@
         "duration": 290
       },
       {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "irl89Gmcv8c",
         "title": "Vienna",
         "duration": 215
-      },
-      {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -1929,58 +393,10 @@
         "duration": 261
       },
       {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "l-5aPNxv-pU",
         "title": "Simple Man",
         "duration": 357
-      },
-      {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -1989,58 +405,10 @@
         "duration": 265
       },
       {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "Ucmo6hDZRSY",
         "title": "Self Control",
         "duration": 247
-      },
-      {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -2049,58 +417,10 @@
         "duration": 188
       },
       {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "ljUtuoFt-8c",
         "title": "Smells Like Teen Spirit",
         "duration": 302
-      },
-      {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -2109,58 +429,10 @@
         "duration": 269
       },
       {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "9ykZc5E6UEE",
         "title": "Brothers In Arms (Remastered 1996)",
         "duration": 421
-      },
-      {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -2169,58 +441,10 @@
         "duration": 335
       },
       {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "kwbRojbtwkU",
         "title": "Terminal Frost",
         "duration": 376
-      },
-      {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -2229,58 +453,10 @@
         "duration": 147
       },
       {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "-5qqrMu_AZc",
         "title": "Gangsta's Paradise",
         "duration": 241
-      },
-      {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -2289,58 +465,10 @@
         "duration": 295
       },
       {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "3hoipXdhRSc",
         "title": "The Happiest Days of Our Lives",
         "duration": 111
-      },
-      {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -2349,58 +477,10 @@
         "duration": 259
       },
       {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "_396y7Vk9NA",
         "title": "Breathe (In the Air)",
         "duration": 170
-      },
-      {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -2409,58 +489,10 @@
         "duration": 251
       },
       {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "nUvLEyykHL8",
         "title": "Fearless",
         "duration": 368
-      },
-      {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -2469,58 +501,10 @@
         "duration": 171
       },
       {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "jAAiEo6nXdM",
         "title": "Send Me A Postcard",
         "duration": 161
-      },
-      {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -2529,58 +513,10 @@
         "duration": 188
       },
       {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "-NyC6mrutj0",
         "title": "People Are Strange",
         "duration": 131
-      },
-      {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -2589,58 +525,10 @@
         "duration": 161
       },
       {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "OSXkTm1iRQQ",
         "title": "Smoke On The Water (1997 Digital Remaster)",
         "duration": 343
-      },
-      {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -2649,58 +537,10 @@
         "duration": 147
       },
       {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "YAdZGrOSzc8",
         "title": "Jailhouse Rock",
         "duration": 144
-      },
-      {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -2709,58 +549,10 @@
         "duration": 177
       },
       {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "Hvz0TOm0zgI",
         "title": "Only A Fool Would Say That",
         "duration": 177
-      },
-      {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -2769,58 +561,10 @@
         "duration": 168
       },
       {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "FFDYuO53BUk",
         "title": "When the Levee Breaks (Remaster)",
         "duration": 429
-      },
-      {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -2829,58 +573,10 @@
         "duration": 185
       },
       {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "bZ4uGV6Goy0",
         "title": "You Really Got Me",
         "duration": 134
-      },
-      {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -2889,58 +585,10 @@
         "duration": 192
       },
       {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "5iiCwKcklto",
         "title": "Oh, Pretty Woman",
         "duration": 180
-      },
-      {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -2949,58 +597,10 @@
         "duration": 215
       },
       {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "5aeWicwy7fA",
         "title": "White Rabbit",
         "duration": 151
-      },
-      {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -3009,58 +609,10 @@
         "duration": 218
       },
       {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "V1umGjoQzy8",
         "title": "Twist And Shout",
         "duration": 162
-      },
-      {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -3069,58 +621,10 @@
         "duration": 197
       },
       {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "JIx2H-plXdU",
         "title": "About A Girl (Remastered)",
         "duration": 169
-      },
-      {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -3129,58 +633,10 @@
         "duration": 244
       },
       {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "U8Ie9J2Eo5Q",
         "title": "Time of the Season (Mono Version)",
         "duration": 215
-      },
-      {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -3189,58 +645,10 @@
         "duration": 226
       },
       {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "C7T4aQMxTTM",
         "title": "Sugar Sugar",
         "duration": 168
-      },
-      {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -3249,58 +657,10 @@
         "duration": 201
       },
       {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "AVez4RS7IJw",
         "title": "Love Me Two Times",
         "duration": 196
-      },
-      {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -3309,58 +669,10 @@
         "duration": 173
       },
       {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "ARwcMqXz4Zc",
         "title": "Crazy Little Thing Called Love",
         "duration": 164
-      },
-      {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -3369,58 +681,10 @@
         "duration": 214
       },
       {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "erZzGa9e2Bo",
         "title": "La Grange",
         "duration": 234
-      },
-      {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -3429,58 +693,10 @@
         "duration": 207
       },
       {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "oIt8GN2sr4I",
         "title": "Here Comes The Sun (Take 9)",
         "duration": 221
-      },
-      {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -3489,58 +705,10 @@
         "duration": 199
       },
       {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "z5MHBNeNEt4",
         "title": "Reflections of My Life",
         "duration": 257
-      },
-      {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -3549,58 +717,10 @@
         "duration": 270
       },
       {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "NcAtTMYS7SI",
         "title": "I Want You (She's So Heavy) (2019 Mix)",
         "duration": 468
-      },
-      {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -3609,58 +729,10 @@
         "duration": 263
       },
       {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "vXL7y6km0a8",
         "title": "Alone Again (Naturally)",
         "duration": 222
-      },
-      {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -3669,58 +741,10 @@
         "duration": 146
       },
       {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "C94S4CEHn2w",
         "title": "Fortunate Son (John's Version)",
         "duration": 138
-      },
-      {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -3729,58 +753,10 @@
         "duration": 190
       },
       {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "lyIiuxtOa64",
         "title": "Suspicious Minds (Alternate Take 6) (Digitally Remastered)",
         "duration": 196
-      },
-      {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -3789,58 +765,10 @@
         "duration": 360
       },
       {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "UBExi-V4r80",
         "title": "San Francisco (Be Sure to Wear Flowers in Your Hair) (Single Version)",
         "duration": 179
-      },
-      {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -3849,58 +777,10 @@
         "duration": 170
       },
       {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "Fx8dhhni-qA",
         "title": "Something (2019 Mix)",
         "duration": 183
-      },
-      {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -3909,58 +789,10 @@
         "duration": 141
       },
       {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "3pYqVj-FyBk",
         "title": "Can't Take My Eyes off You",
         "duration": 224
-      },
-      {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -3969,58 +801,10 @@
         "duration": 159
       },
       {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "ZeWDNvMu9AM",
         "title": "Love Is Like Oxygen",
         "duration": 411
-      },
-      {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -4029,58 +813,10 @@
         "duration": 309
       },
       {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "u8axoBf5QWo",
         "title": "Last Train to London",
         "duration": 271
-      },
-      {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -4089,58 +825,10 @@
         "duration": 234
       },
       {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "G5EuEF05G2M",
         "title": "I'm a Believer (2006 Remaster)",
         "duration": 168
-      },
-      {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -4149,58 +837,10 @@
         "duration": 155
       },
       {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "F8dKVbP1Nzo",
         "title": "Something Stupid (From \"Better Call Saul\")",
         "duration": 269
-      },
-      {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -4209,58 +849,10 @@
         "duration": 255
       },
       {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "DifYW1Jg9hE",
         "title": "Cat Talking to Me (Anthology Version)",
         "duration": 173
-      },
-      {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -4269,58 +861,10 @@
         "duration": 170
       },
       {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "SuRCxakQt-c",
         "title": "Bad Moon Rising",
         "duration": 142
-      },
-      {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -4329,58 +873,10 @@
         "duration": 152
       },
       {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "-k2q31pWZzg",
         "title": "Johnny B Goode / Chantilly Lace / Good Golly Miss Molly / Rockin' Robin",
         "duration": 207
-      },
-      {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -4389,58 +885,10 @@
         "duration": 172
       },
       {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "ln7Vn_WKkWU",
         "title": "Stuck In The Middle With You",
         "duration": 209
-      },
-      {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -4449,58 +897,10 @@
         "duration": 255
       },
       {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "hoHex_IP4hc",
         "title": "It's a Heartache",
         "duration": 216
-      },
-      {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -4509,58 +909,10 @@
         "duration": 177
       },
       {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "wjZMcWaniA4",
         "title": "Should I Stay or Should I Go (Remastered)",
         "duration": 189
-      },
-      {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -4569,58 +921,10 @@
         "duration": 147
       },
       {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "QP4C2yivXEo",
         "title": "Runaway",
         "duration": 142
-      },
-      {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -4629,58 +933,10 @@
         "duration": 189
       },
       {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "Hj0aJ1R2UAw",
         "title": "Wonderwall (Unplugged)",
         "duration": 252
-      },
-      {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -4689,58 +945,10 @@
         "duration": 216
       },
       {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "WTwNzhLvRGs",
         "title": "Back Door Man",
         "duration": 213
-      },
-      {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -4749,58 +957,10 @@
         "duration": 150
       },
       {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "z3rWGUAnQek",
         "title": "Down On The Corner",
         "duration": 167
-      },
-      {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -4809,58 +969,10 @@
         "duration": 146
       },
       {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "EZaQyYgAGfQ",
         "title": "Touch Me",
         "duration": 191
-      },
-      {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -4869,58 +981,10 @@
         "duration": 210
       },
       {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "rboaIzk3Lmo",
         "title": "Lookin' Out My Back Door",
         "duration": 153
-      },
-      {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -4929,58 +993,10 @@
         "duration": 282
       },
       {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "BVAXpCJGW50",
         "title": "Queen of the Highway",
         "duration": 168
-      },
-      {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -4989,58 +1005,10 @@
         "duration": 186
       },
       {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "PqW4GCmQSt4",
         "title": "The House of the Rising Sun",
         "duration": 268
-      },
-      {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -5049,58 +1017,10 @@
         "duration": 472
       },
       {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "0pGOFX1D_jg",
         "title": "Love Me Do (Remastered 2009)",
         "duration": 142
-      },
-      {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -5109,58 +1029,10 @@
         "duration": 273
       },
       {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "OjhU2F31YvE",
         "title": "Young Chou Lin",
         "duration": 196
-      },
-      {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -5169,58 +1041,10 @@
         "duration": 224
       },
       {
-        "type": "talk",
-        "label": "LOST AND FOUND",
-        "title": "LOST AND FOUND",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797353793",
-        "duration": 22.99,
-        "cues": [
-          [
-            0.0,
-            6.94,
-            "A heavy oak dining table was found wandering aimlessly near the municipal water tower."
-          ],
-          [
-            6.94,
-            15.0,
-            "It appears slightly distressed and is currently refusing to sit down in the custody of the precinct."
-          ],
-          [
-            15.0,
-            22.99,
-            "If you are the rightful owner, please come forward with a handful of salt and a very quiet apology."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "QUuaM8KTStw",
         "title": "Day Tripper (2023 Mix)",
         "duration": 171
-      },
-      {
-        "type": "talk",
-        "label": "WEATHER DESK",
-        "title": "WEATHER DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797353793",
-        "duration": 22.46,
-        "cues": [
-          [
-            0.0,
-            7.94,
-            "Tonight will see a persistent front of uninvited melancholy rolling in from the industrial district."
-          ],
-          [
-            7.94,
-            15.87,
-            "Lows will hover around forty degrees with a high probability of staring blankly at the kitchen wall."
-          ],
-          [
-            15.87,
-            22.46,
-            "Tomorrow morning expects scattered optimism, but only for those wearing blue socks."
-          ]
-        ]
       },
       {
         "type": "song",
@@ -5229,106 +1053,18 @@
         "duration": 231
       },
       {
-        "type": "talk",
-        "label": "PUBLIC NOTICE",
-        "title": "PUBLIC NOTICE",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797353793",
-        "duration": 21.9,
-        "cues": [
-          [
-            0.0,
-            8.73,
-            "The Department of Echoes reminds all homeowners that basement reverberations are strictly capped at three."
-          ],
-          [
-            8.73,
-            16.55,
-            "Any household found harboring a rogue fourth echo will have their foundation gently reassigned."
-          ],
-          [
-            16.55,
-            21.9,
-            "Thank you for your cooperation and for keeping your floors level."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "khnokW3Mw24",
         "title": "Instant Crush (feat. Julian Casablancas)",
         "duration": 338
       },
       {
-        "type": "talk",
-        "label": "CIVIC BULLETIN",
-        "title": "CIVIC BULLETIN",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797353793",
-        "duration": 23.67,
-        "cues": [
-          [
-            0.0,
-            7.5,
-            "Attention residents of Sector Four, the municipal pigeon audit has been moved to midnight."
-          ],
-          [
-            7.5,
-            15.25,
-            "Please ensure all winged municipal assets are properly tagged and placed on your front stoop."
-          ],
-          [
-            15.25,
-            23.67,
-            "Failure to produce a beak receipt will result in a standard three-day subtraction from your calendar."
-          ]
-        ]
-      },
-      {
         "type": "song",
         "id": "hlELE2jgdSc",
         "title": "Driver's Seat",
         "duration": 241
-      },
-      {
-        "type": "talk",
-        "label": "TRAFFIC",
-        "title": "TRAFFIC",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797353793",
-        "duration": 24.46,
-        "cues": [
-          [
-            0.0,
-            7.36,
-            "We are receiving reports of heavy temporal congestion on the westbound overpass."
-          ],
-          [
-            7.36,
-            15.91,
-            "Commuters are advised to avoid Tuesday entirely until city crews can shovel away the backlog."
-          ],
-          [
-            15.91,
-            24.46,
-            "Consider taking the riverbed detour, though you may arrive slightly younger than anticipated."
-          ]
-        ]
       }
-    ],
-    "bulletin": {
-      "type": "talk",
-      "label": "FROM THE DESK",
-      "title": "FROM THE DESK",
-      "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797356833",
-      "duration": 7.51,
-      "cues": [
-        [
-          0.05,
-          7.43,
-          "death is inevitable \ud83d\ude01\ud83d\ude00 \ud83c\udf80 kikikikiki haha lol"
-        ]
-      ],
-      "id": "1797356833",
-      "at": 1797356833
-    }
+    ]
   },
   "94.2": {
     "name": "Station Two",
@@ -6793,18 +2529,6 @@
       },
       {
         "type": "song",
-        "id": "DKhp_CO0s6A",
-        "title": "Deep In Yr Mind",
-        "duration": 356
-      },
-      {
-        "type": "song",
-        "id": "G-ZV4i16QkA",
-        "title": "crying into a pillow",
-        "duration": 106
-      },
-      {
-        "type": "song",
         "id": "pOm2JieAuCA",
         "title": "Born To Die",
         "duration": 286
@@ -7276,23 +3000,13 @@
         "id": "JApegyYlvyY",
         "title": "death bed (coffee for your head)",
         "duration": 174
+      },
+      {
+        "type": "song",
+        "id": "DCX8nZ9R7II",
+        "title": "Deep In Yr Mind",
+        "duration": 356
       }
-    ],
-    "bulletin": {
-      "type": "talk",
-      "label": "FROM THE DESK",
-      "title": "FROM THE DESK",
-      "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797356833",
-      "duration": 4.22,
-      "cues": [
-        [
-          0.0,
-          4.22,
-          "death is inevitable \ud83d\ude01\ud83d\ude00 \ud83c\udf80 kikikikiki haha lol"
-        ]
-      ],
-      "id": "1797356833",
-      "at": 1797356833
-    }
+    ]
   }
 }

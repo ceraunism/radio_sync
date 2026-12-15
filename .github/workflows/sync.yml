@@ -27,7 +27,7 @@ on:
       fast_broadcast:
         description: 'Skip YouTube re-scan (pushes custom message in ~10s)'
         required: false
-        default: false
+        default: true
         type: boolean
 
 concurrency:
@@ -37,7 +37,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     permissions:
       contents: write
     steps:

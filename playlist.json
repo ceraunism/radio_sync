@@ -651,40 +651,10 @@
         "duration": 168
       },
       {
-        "type": "talk",
-        "label": "FROM THE DESK",
-        "title": "FROM THE DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797371871",
-        "duration": 1.87,
-        "cues": [
-          [
-            0.05,
-            1.64,
-            "test let me get in the zone"
-          ]
-        ],
-        "is_custom_repeat": true
-      },
-      {
         "type": "song",
         "id": "jiG7a0q-KYI",
         "title": "Wild World",
         "duration": 201
-      },
-      {
-        "type": "talk",
-        "label": "FROM THE DESK",
-        "title": "FROM THE DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797371871",
-        "duration": 1.87,
-        "cues": [
-          [
-            0.05,
-            1.64,
-            "test let me get in the zone"
-          ]
-        ],
-        "is_custom_repeat": true
       },
       {
         "type": "song",
@@ -693,61 +663,16 @@
         "duration": 196
       },
       {
-        "type": "talk",
-        "label": "FROM THE DESK",
-        "title": "FROM THE DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797371871",
-        "duration": 1.87,
-        "cues": [
-          [
-            0.05,
-            1.64,
-            "test let me get in the zone"
-          ]
-        ],
-        "is_custom_repeat": true
-      },
-      {
         "type": "song",
         "id": "ihbLLrMjeYo",
         "title": "Happy Together (Mono)",
         "duration": 173
       },
       {
-        "type": "talk",
-        "label": "FROM THE DESK",
-        "title": "FROM THE DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797371871",
-        "duration": 1.87,
-        "cues": [
-          [
-            0.05,
-            1.64,
-            "test let me get in the zone"
-          ]
-        ],
-        "is_custom_repeat": true
-      },
-      {
         "type": "song",
         "id": "ARwcMqXz4Zc",
         "title": "Crazy Little Thing Called Love",
         "duration": 164
-      },
-      {
-        "type": "talk",
-        "label": "FROM THE DESK",
-        "title": "FROM THE DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797371871",
-        "duration": 1.87,
-        "cues": [
-          [
-            0.05,
-            1.64,
-            "test let me get in the zone"
-          ]
-        ],
-        "is_custom_repeat": true
       },
       {
         "type": "song",
@@ -1139,7 +1064,23 @@
         "title": "Driver's Seat",
         "duration": 241
       }
-    ]
+    ],
+    "bulletin": {
+      "type": "talk",
+      "label": "FROM THE DESK",
+      "title": "FROM THE DESK",
+      "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797373159",
+      "duration": 1.87,
+      "cues": [
+        [
+          0.05,
+          1.64,
+          "test let me get in the zone"
+        ]
+      ],
+      "id": "1797373159",
+      "at": 1797373159
+    }
   },
   "94.2": {
     "name": "Station Two",
@@ -2705,40 +2646,10 @@
         "duration": 271
       },
       {
-        "type": "talk",
-        "label": "FROM THE DESK",
-        "title": "FROM THE DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797371871",
-        "duration": 2.14,
-        "cues": [
-          [
-            0.05,
-            2.07,
-            "test let me get in the zone"
-          ]
-        ],
-        "is_custom_repeat": true
-      },
-      {
         "type": "song",
         "id": "jUU1Fpc1Sic",
         "title": "East of Eden",
         "duration": 187
-      },
-      {
-        "type": "talk",
-        "label": "FROM THE DESK",
-        "title": "FROM THE DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797371871",
-        "duration": 2.14,
-        "cues": [
-          [
-            0.05,
-            2.07,
-            "test let me get in the zone"
-          ]
-        ],
-        "is_custom_repeat": true
       },
       {
         "type": "song",
@@ -2747,61 +2658,16 @@
         "duration": 213
       },
       {
-        "type": "talk",
-        "label": "FROM THE DESK",
-        "title": "FROM THE DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797371871",
-        "duration": 2.14,
-        "cues": [
-          [
-            0.05,
-            2.07,
-            "test let me get in the zone"
-          ]
-        ],
-        "is_custom_repeat": true
-      },
-      {
         "type": "song",
         "id": "lrWyxd2D1Cc",
         "title": "Girl of My Dreams",
         "duration": 223
       },
       {
-        "type": "talk",
-        "label": "FROM THE DESK",
-        "title": "FROM THE DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797371871",
-        "duration": 2.14,
-        "cues": [
-          [
-            0.05,
-            2.07,
-            "test let me get in the zone"
-          ]
-        ],
-        "is_custom_repeat": true
-      },
-      {
         "type": "song",
         "id": "KBDRUN6ovvk",
         "title": "Nothing Breaks Like a Heart",
         "duration": 218
-      },
-      {
-        "type": "talk",
-        "label": "FROM THE DESK",
-        "title": "FROM THE DESK",
-        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797371871",
-        "duration": 2.14,
-        "cues": [
-          [
-            0.05,
-            2.07,
-            "test let me get in the zone"
-          ]
-        ],
-        "is_custom_repeat": true
       },
       {
         "type": "song",
@@ -3157,6 +3023,22 @@
         "title": "Deep In Yr Mind",
         "duration": 356
       }
-    ]
+    ],
+    "bulletin": {
+      "type": "talk",
+      "label": "FROM THE DESK",
+      "title": "FROM THE DESK",
+      "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797373159",
+      "duration": 2.14,
+      "cues": [
+        [
+          0.05,
+          2.07,
+          "test let me get in the zone"
+        ]
+      ],
+      "id": "1797373159",
+      "at": 1797373159
+    }
   }
 }

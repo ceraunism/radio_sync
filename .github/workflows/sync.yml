@@ -24,6 +24,16 @@ on:
           - all
           - '88.4'
           - '94.2'
+      custom_repeat:
+        description: 'How many times to repeat in rotation (0 = interrupt once immediately)'
+        required: false
+        default: '5'
+        type: string
+      custom_every:
+        description: 'Play once after every N songs (e.g. 2 = every 2 songs)'
+        required: false
+        default: '2'
+        type: string
       fast_broadcast:
         description: 'Skip YouTube re-scan (pushes custom message in ~10s)'
         required: false
@@ -52,11 +62,13 @@ jobs:
           CUSTOM_TEXT: ${{ github.event.inputs.custom_text }}
           CUSTOM_LABEL: ${{ github.event.inputs.custom_label }}
           CUSTOM_STATION: ${{ github.event.inputs.custom_station }}
+          CUSTOM_REPEAT: ${{ github.event.inputs.custom_repeat }}
+          CUSTOM_EVERY: ${{ github.event.inputs.custom_every }}
           FAST_BROADCAST: ${{ github.event.inputs.fast_broadcast }}
         run: python -u sync.py
       - run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "github-actions[bot]@https://github.com"
           git add playlist.json audio
           git diff --staged --quiet || git commit -m "Update playlist.json and audio segments"
           git push

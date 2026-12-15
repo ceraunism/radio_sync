@@ -421,6 +421,15 @@ async def build_all():
         shutil.rmtree(AUDIO_ROOT)
     AUDIO_ROOT.mkdir(parents=True, exist_ok=True)
 
+        try:
+        custom_repeat = max(0, int(os.environ.get("CUSTOM_REPEAT", "0") or 0))
+    except ValueError:
+        custom_repeat = 0
+    try:
+        custom_every = max(1, int(os.environ.get("CUSTOM_EVERY", "2") or 2))
+    except ValueError:
+        custom_every = 2
+
     output = {}
     gemini_tts_failures = 0
 
@@ -429,7 +438,7 @@ async def build_all():
         custom_raw = load_custom_entries(freq)
 
         if bulletin_only:
-            mixed = existing_mixed
+            mixed = [x for x in existing_mixed if not x.get("is_custom_repeat")]
             scripts_to_synth = [(True, c) for c in custom_raw if c.get("is_bulletin")]
         else:
             songs = load_existing_songs(freq) if fast_mode else []
@@ -440,6 +449,7 @@ async def build_all():
             mixed = None
 
         bulletin = None
+        repeat_item = None
         talk_items = []
 
         for idx, (is_custom, seg) in enumerate(scripts_to_synth):
@@ -482,8 +492,11 @@ async def build_all():
                 "duration": dur,
                 "cues": cues,
             }
-            if is_custom and seg.get("is_bulletin") and bulletin is None:
-                bulletin = {**item, "id": str(ts), "at": ts}
+            if is_custom and seg.get("is_bulletin"):
+                if custom_repeat > 0:
+                    repeat_item = {**item, "is_custom_repeat": True}
+                elif bulletin is None:
+                    bulletin = {**item, "id": str(ts), "at": ts}
             else:
                 talk_items.append(item)
 
@@ -496,13 +509,40 @@ async def build_all():
                     mixed.append(talk_items[t_idx % len(talk_items)])
                     t_idx += 1
 
+        if repeat_item and custom_repeat > 0 and mixed:
+            total_dur = sum(x["duration"] for x in mixed) or 1
+            pos = time.time() % total_dur
+            cur_idx = 0
+            for i, x in enumerate(mixed):
+                if pos < x["duration"]:
+                    cur_idx = i
+                    break
+                pos -= x["duration"]
+
+            inserted = 0
+            song_counter = 0
+            idx = (cur_idx + 1) % len(mixed)
+            max_loops = len(mixed) * custom_every * (custom_repeat + 2)
+            loops = 0
+            while inserted < custom_repeat and loops < max_loops:
+                loops += 1
+                if mixed[idx].get("type") == "song":
+                    song_counter += 1
+                    if song_counter % custom_every == 0:
+                        mixed.insert(idx + 1, repeat_item)
+                        inserted += 1
+                        idx = (idx + 2) % len(mixed)
+                        continue
+                idx = (idx + 1) % len(mixed)
+
         station_obj = {"name": info["name"], "songs": mixed}
         if bulletin:
             station_obj["bulletin"] = bulletin
         output[freq] = station_obj
         print(
             f"Synced {info['name']} ({freq} FM): {len(mixed)} items"
-            f"{', +1 live bulletin' if bulletin else ''}.",
+            f"{', +1 live bulletin' if bulletin else ''}"
+            f"{f', +{custom_repeat} scheduled repeats' if repeat_item else ''}.",
             flush=True,
         )
 

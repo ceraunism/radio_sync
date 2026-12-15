@@ -5,6 +5,7 @@ import os
 import re
 import shutil
 import subprocess
+import threading
 import time
 import wave
 from pathlib import Path
@@ -144,6 +145,23 @@ def extract_interaction_text(interaction) -> str:
     return ""
 
 
+async def run_daemon_with_timeout(fn, *args, timeout_s: float = 25.0):
+    loop = asyncio.get_running_loop()
+    fut = loop.create_future()
+
+    def _worker():
+        try:
+            res = fn(*args)
+            if not loop.is_closed() and not fut.done():
+                loop.call_soon_threadsafe(fut.set_result, res)
+        except Exception as exc:
+            if not loop.is_closed() and not fut.done():
+                loop.call_soon_threadsafe(fut.set_exception, exc)
+
+    threading.Thread(target=_worker, daemon=True).start()
+    return await asyncio.wait_for(fut, timeout=timeout_s)
+
+
 def generate_absurd_scripts(station_name: str, freq: str, count: int) -> list[dict]:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
@@ -177,7 +195,10 @@ def generate_absurd_scripts(station_name: str, freq: str, count: int) -> list[di
     print(f"[{freq}] Generating {count} AI scripts with gemini-3.5-flash-lite...", flush=True)
     client = genai.Client(
         api_key=api_key,
-        http_options=types.HttpOptions(timeout=30_000),
+        http_options=types.HttpOptions(
+            timeout=25_000,
+            retry_options=types.HttpRetryOptions(attempts=1),
+        ),
     )
     schema = SegmentBatch.model_json_schema()
 
@@ -231,64 +252,59 @@ def synthesize_gemini_tts(
     out_mp3.parent.mkdir(parents=True, exist_ok=True)
     tmp_wav = out_mp3.with_suffix(".wav")
 
-    for model_name in ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"):
-        try:
-            payload = (
-                [
-                    {
-                        "type": "text",
-                        "text": text,
-                        "annotations": [
-                            {"type": "speech_metadata", "style": info["style"]}
-                        ],
-                    }
+    try:
+        payload = [
+            {
+                "type": "text",
+                "text": text,
+                "annotations": [
+                    {"type": "speech_metadata", "style": info["style"]}
+                ],
+            }
+        ]
+        interaction = audio_client.interactions.create(
+            model="gemini-3.8-flash-tts",
+            input=payload,
+            response_format={"type": "audio"},
+            generation_config={
+                "speech_config": [
+                    {"language": "en-US", "voice": info["gemini_voice"]}
                 ]
-                if model_name == "gemini-3.8-flash-tts"
-                else f"Speak as a {info['style']}: {text}"
+            },
+            store=False,
+        )
+        out_audio = getattr(interaction, "output_audio", None)
+        if not out_audio or not getattr(out_audio, "data", None):
+            return None
+
+        wav_bytes = base64.b64decode(out_audio.data)
+        tmp_wav.write_bytes(wav_bytes)
+        with wave.open(str(tmp_wav), "rb") as wf:
+            speech_dur = wf.getnframes() / float(wf.getframerate())
+
+        if shutil.which("ffmpeg"):
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-loglevel", "error",
+                    "-i", str(tmp_wav),
+                    "-af", "apad=pad_dur=0.5",
+                    "-codec:a", "libmp3lame", "-b:a", "64k",
+                    str(out_mp3),
+                ],
+                check=True,
+                timeout=20,
             )
-            interaction = audio_client.interactions.create(
-                model=model_name,
-                input=payload,
-                response_format={"type": "audio"},
-                generation_config={
-                    "speech_config": [
-                        {"language": "en-US", "voice": info["gemini_voice"]}
-                    ]
-                },
-                store=False,
-            )
-            out_audio = getattr(interaction, "output_audio", None)
-            if not out_audio or not getattr(out_audio, "data", None):
-                continue
-
-            wav_bytes = base64.b64decode(out_audio.data)
-            tmp_wav.write_bytes(wav_bytes)
-            with wave.open(str(tmp_wav), "rb") as wf:
-                speech_dur = wf.getnframes() / float(wf.getframerate())
-
-            if shutil.which("ffmpeg"):
-                subprocess.run(
-                    [
-                        "ffmpeg", "-y", "-loglevel", "error",
-                        "-i", str(tmp_wav),
-                        "-af", "apad=pad_dur=0.4",
-                        "-codec:a", "libmp3lame", "-b:a", "64k",
-                        str(out_mp3),
-                    ],
-                    check=True,
-                    timeout=20,
-                )
-                tmp_wav.unlink(missing_ok=True)
-                duration = float(MP3(str(out_mp3)).info.length)
-            else:
-                tmp_wav.replace(out_mp3)
-                duration = speech_dur
-
-            return round(duration, 2), proportional_cues(lines, speech_dur)
-        except Exception as exc:
-            print(f"  Gemini TTS ({model_name}) failed: {exc}", flush=True)
             tmp_wav.unlink(missing_ok=True)
-    return None
+            duration = float(MP3(str(out_mp3)).info.length)
+        else:
+            tmp_wav.replace(out_mp3)
+            duration = speech_dur
+
+        return round(duration, 2), proportional_cues(lines, speech_dur)
+    except Exception as exc:
+        print(f"  Gemini TTS failed: {exc}", flush=True)
+        tmp_wav.unlink(missing_ok=True)
+        return None
 
 
 async def synthesize_edge_fallback(
@@ -326,7 +342,7 @@ async def synthesize_edge_fallback(
             [
                 "ffmpeg", "-y", "-loglevel", "error",
                 "-i", str(raw_mp3),
-                "-af", "apad=pad_dur=0.4",
+                "-af", "apad=pad_dur=0.5",
                 "-codec:a", "libmp3lame", "-b:a", "64k",
                 str(out_path),
             ],
@@ -391,7 +407,11 @@ async def build_all():
     audio_client = (
         genai.Client(
             api_key=api_key,
-            http_options=types.HttpOptions(api_version="v1beta", timeout=30_000),
+            http_options=types.HttpOptions(
+                api_version="v1beta",
+                timeout=20_000,
+                retry_options=types.HttpRetryOptions(attempts=1),
+            ),
         )
         if api_key
         else None
@@ -433,9 +453,8 @@ async def build_all():
             res = None
             if audio_client and gemini_tts_failures < 2:
                 try:
-                    res = await asyncio.wait_for(
-                        asyncio.to_thread(synthesize_gemini_tts, full_text, lines, out_path, info, audio_client),
-                        timeout=35,
+                    res = await run_daemon_with_timeout(
+                        synthesize_gemini_tts, full_text, lines, out_path, info, audio_client, timeout_s=25.0
                     )
                 except Exception as exc:
                     print(f"  Gemini TTS timed out/errored: {exc}", flush=True)

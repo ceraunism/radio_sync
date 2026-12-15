@@ -1,4 +1,5 @@
 name: Sync YouTube Playlist
+
 on:
   schedule:
     - cron: '0 */3 * * *'
@@ -29,9 +30,14 @@ on:
         default: false
         type: boolean
 
+concurrency:
+  group: radio-sync
+  cancel-in-progress: true
+
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
     steps:
@@ -47,7 +53,7 @@ jobs:
           CUSTOM_LABEL: ${{ github.event.inputs.custom_label }}
           CUSTOM_STATION: ${{ github.event.inputs.custom_station }}
           FAST_BROADCAST: ${{ github.event.inputs.fast_broadcast }}
-        run: python sync.py
+        run: python -u sync.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

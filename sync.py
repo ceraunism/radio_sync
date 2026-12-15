@@ -246,6 +246,185 @@ def proportional_cues(lines: list[str], duration: float) -> list:
     return cues
 
 
+def detect_silences(wav_path: Path, total_dur: float, noise_db: str = "-32dB", min_d: float = 0.22) -> list[tuple[float, float, float]]:
+    res = subprocess.run(
+        [
+            "ffmpeg", "-hide_banner", "-nostats",
+            "-i", str(wav_path),
+            "-af", f"silencedetect=noise={noise_db}:d={min_d}",
+            "-f", "null", "-",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=25,
+    )
+    silences = []
+    cur_start = None
+    for line in res.stderr.splitlines():
+        m_start = re.search(r"silence_start:\s*([\d.]+)", line)
+        if m_start:
+            cur_start = float(m_start.group(1))
+            continue
+        m_end = re.search(r"silence_end:\s*([\d.]+)\s*\|\s*silence_duration:\s*([\d.]+)", line)
+        if m_end and cur_start is not None:
+            s_t = cur_start
+            e_t = float(m_end.group(1))
+            dur = float(m_end.group(2))
+            cur_start = None
+            if s_t >= 1.5 and e_t <= total_dur - 1.5:
+                silences.append((s_t, e_t, dur))
+    return silences
+
+
+def choose_split_silences(
+    silences: list[tuple[float, float, float]], seg_lens: list[int], total_dur: float
+) -> list[tuple[float, float, float]] | None:
+    k = len(seg_lens) - 1
+    if k <= 0:
+        return []
+    if len(silences) < k:
+        return None
+
+    total_chars = sum(seg_lens) or 1
+    exp_t = [total_dur * sum(seg_lens[: j + 1]) / total_chars for j in range(k)]
+    m = len(silences)
+    mids = [(s + e) * 0.5 for s, e, _ in silences]
+    durs = [d for _, _, d in silences]
+
+    neg_inf = float("-inf")
+    dp = [[neg_inf] * m for _ in range(k)]
+    parent = [[-1] * m for _ in range(k)]
+
+    for i in range(m):
+        if mids[i] >= 2.5 and (total_dur - mids[i]) >= 2.5 * k:
+            dp[0][i] = min(durs[i], 2.0) * 3.0 - 0.35 * abs(mids[i] - exp_t[0])
+
+    for j in range(1, k):
+        rem_segs = k - j
+        for i in range(j, m):
+            if (total_dur - mids[i]) < 2.5 * rem_segs:
+                continue
+            step_score = min(durs[i], 2.0) * 3.0 - 0.35 * abs(mids[i] - exp_t[j])
+            best_prev = neg_inf
+            best_pi = -1
+            for pi in range(j - 1, i):
+                if dp[j - 1][pi] == neg_inf:
+                    continue
+                if mids[i] - mids[pi] < 2.5:
+                    continue
+                if dp[j - 1][pi] > best_prev:
+                    best_prev = dp[j - 1][pi]
+                    best_pi = pi
+            if best_pi != -1:
+                dp[j][i] = best_prev + step_score
+                parent[j][i] = best_pi
+
+    best_last = max(range(m), key=lambda i: dp[k - 1][i])
+    if dp[k - 1][best_last] == neg_inf:
+        return None
+
+    chosen_idx = [0] * k
+    cur_i = best_last
+    for j in range(k - 1, -1, -1):
+        chosen_idx[j] = cur_i
+        cur_i = parent[j][cur_i]
+
+    return [silences[i] for i in chosen_idx]
+
+
+def synthesize_gemini_batch(
+    segs: list[dict], out_paths: list[Path], info: dict, audio_client
+) -> list[tuple[float, list]] | None:
+    if not segs or not shutil.which("ffmpeg"):
+        return None
+    if len(segs) == 1:
+        single = synthesize_gemini_tts(
+            " ".join(segs[0]["lines"]), segs[0]["lines"], out_paths[0], info, audio_client
+        )
+        return [single] if single else None
+
+    out_paths[0].parent.mkdir(parents=True, exist_ok=True)
+    batch_wav = out_paths[0].parent / "_batch.wav"
+    joined_text = "\n\n...\n\n".join(" ".join(s["lines"]) for s in segs)
+
+    try:
+        payload = [
+            {
+                "type": "text",
+                "text": joined_text,
+                "annotations": [
+                    {
+                        "type": "speech_metadata",
+                        "style": f"{info['style']}. Pause clearly for a full second between each separate paragraph.",
+                    }
+                ],
+            }
+        ]
+        interaction = audio_client.interactions.create(
+            model="gemini-3.8-flash-tts",
+            input=payload,
+            response_format={"type": "audio"},
+            generation_config={
+                "speech_config": [
+                    {"language": "en-US", "voice": info["gemini_voice"]}
+                ]
+            },
+            store=False,
+        )
+        out_audio = getattr(interaction, "output_audio", None)
+        if not out_audio or not getattr(out_audio, "data", None):
+            return None
+
+        batch_wav.write_bytes(base64.b64decode(out_audio.data))
+        with wave.open(str(batch_wav), "rb") as wf:
+            total_dur = wf.getnframes() / float(wf.getframerate())
+
+        seg_lens = [len(" ".join(s["lines"])) for s in segs]
+        silences = detect_silences(batch_wav, total_dur, noise_db="-32dB", min_d=0.22)
+        chosen = choose_split_silences(silences, seg_lens, total_dur)
+        if chosen is None:
+            silences = detect_silences(batch_wav, total_dur, noise_db="-28dB", min_d=0.14)
+            chosen = choose_split_silences(silences, seg_lens, total_dur)
+        if chosen is None:
+            print(f"  Batch WAV ({total_dur:.1f}s) lacked {len(segs) - 1} clean split pauses; falling back.", flush=True)
+            return None
+
+        bounds = []
+        cur_start = 0.0
+        for s_t, e_t, _ in chosen:
+            cut_end = min(e_t, s_t + 0.12)
+            bounds.append((cur_start, cut_end))
+            cur_start = max(s_t, e_t - 0.08)
+        bounds.append((cur_start, total_dur))
+
+        results = []
+        for idx, (seg, out_mp3, (b_start, b_end)) in enumerate(zip(segs, out_paths, bounds)):
+            span = max(0.5, b_end - b_start)
+            fade_out_st = max(0.0, span - 0.02)
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-loglevel", "error",
+                    "-ss", f"{b_start:.3f}", "-t", f"{span:.3f}",
+                    "-i", str(batch_wav),
+                    "-af", f"afade=t=in:d=0.02,afade=t=out:st={fade_out_st:.3f}:d=0.02,apad=pad_dur=0.5",
+                    "-codec:a", "libmp3lame", "-b:a", "64k",
+                    str(out_mp3),
+                ],
+                check=True,
+                timeout=20,
+            )
+            dur = float(MP3(str(out_mp3)).info.length)
+            results.append((round(dur, 2), proportional_cues(seg["lines"], span)))
+
+        print(f"  Split 1 Gemini TTS batch ({total_dur:.1f}s) into {len(results)} clips cleanly.", flush=True)
+        return results
+    except Exception as exc:
+        print(f"  Gemini TTS batch failed: {exc}", flush=True)
+        return None
+    finally:
+        batch_wav.unlink(missing_ok=True)
+
+
 def synthesize_gemini_tts(
     text: str, lines: list[str], out_mp3: Path, info: dict, audio_client
 ) -> tuple[float, list] | None:
@@ -409,7 +588,7 @@ async def build_all():
             api_key=api_key,
             http_options=types.HttpOptions(
                 api_version="v1beta",
-                timeout=20_000,
+                timeout=50_000,
                 retry_options=types.HttpRetryOptions(attempts=1),
             ),
         )
@@ -439,27 +618,28 @@ async def build_all():
 
         if bulletin_only:
             mixed = [x for x in existing_mixed if not x.get("is_custom_repeat")]
-            scripts_to_synth = [(True, c) for c in custom_raw if c.get("is_bulletin")]
+            custom_to_synth = [c for c in custom_raw if c.get("is_bulletin")]
+            ai_to_synth = []
         else:
             songs = load_existing_songs(freq) if fast_mode else []
             if not songs:
                 songs = fetch_youtube_songs(freq, info["playlist_id"])
-            ai_raw = generate_absurd_scripts(info["name"], freq, SEGMENTS_PER_STATION)
-            scripts_to_synth = [(True, c) for c in custom_raw] + [(False, a) for a in ai_raw]
+            custom_to_synth = custom_raw
+            ai_to_synth = generate_absurd_scripts(info["name"], freq, SEGMENTS_PER_STATION)
             mixed = None
 
         bulletin = None
         repeat_item = None
         talk_items = []
 
-        for idx, (is_custom, seg) in enumerate(scripts_to_synth):
+        # 1) Custom entries (synthesized individually for instant bulletin accuracy)
+        for idx, seg in enumerate(custom_to_synth):
             lines = seg["lines"]
             full_text = " ".join(lines)
-            filename = f"{'custom' if is_custom else 'seg'}_{idx:02d}.mp3"
-            rel_path = f"audio/{freq}/{filename}"
+            rel_path = f"audio/{freq}/custom_{idx:02d}.mp3"
             out_path = Path(rel_path)
 
-            print(f"[{freq}] Synthesizing {idx + 1}/{len(scripts_to_synth)} ({seg['label']})...", flush=True)
+            print(f"[{freq}] Synthesizing custom {idx + 1}/{len(custom_to_synth)} ({seg['label']})...", flush=True)
             res = None
             if audio_client and gemini_tts_failures < 2:
                 try:
@@ -477,7 +657,7 @@ async def build_all():
                         full_text, lines, out_path, info["edge_voice"], info["rate"]
                     )
                 except Exception as exc:
-                    print(f"  Edge TTS failed for {freq} #{idx}: {exc}", flush=True)
+                    print(f"  Edge TTS failed for {freq} custom #{idx}: {exc}", flush=True)
                     continue
 
             dur, cues = res
@@ -492,13 +672,60 @@ async def build_all():
                 "duration": dur,
                 "cues": cues,
             }
-            if is_custom and seg.get("is_bulletin"):
+            if seg.get("is_bulletin"):
                 if bulletin is None:
                     bulletin = {**item, "id": str(ts), "at": ts}
                 if custom_repeat > 0:
                     repeat_item = {**item, "is_custom_repeat": True}
             else:
                 talk_items.append(item)
+
+        # 2) AI segments: 1 single Gemini TTS batch call per station + ffmpeg silence split
+        if ai_to_synth:
+            ai_rel_paths = [f"audio/{freq}/seg_{i:02d}.mp3" for i in range(len(ai_to_synth))]
+            ai_out_paths = [Path(p) for p in ai_rel_paths]
+            batch_res = None
+
+            if audio_client and gemini_tts_failures < 2:
+                print(f"[{freq}] Synthesizing {len(ai_to_synth)} AI clips in 1 Gemini TTS batch call...", flush=True)
+                try:
+                    batch_res = await run_daemon_with_timeout(
+                        synthesize_gemini_batch, ai_to_synth, ai_out_paths, info, audio_client, timeout_s=55.0
+                    )
+                except Exception as exc:
+                    print(f"  Gemini TTS batch timed out/errored: {exc}", flush=True)
+                if batch_res is None:
+                    gemini_tts_failures += 1
+
+            if batch_res is None:
+                batch_res = []
+                for idx, (seg, out_path) in enumerate(zip(ai_to_synth, ai_out_paths)):
+                    print(f"[{freq}] Edge fallback {idx + 1}/{len(ai_to_synth)} ({seg['label']})...", flush=True)
+                    try:
+                        r = await synthesize_edge_fallback(
+                            " ".join(seg["lines"]), seg["lines"], out_path, info["edge_voice"], info["rate"]
+                        )
+                        batch_res.append(r)
+                    except Exception as exc:
+                        print(f"  Edge TTS failed for {freq} seg #{idx}: {exc}", flush=True)
+                        batch_res.append(None)
+
+            for seg, rel_path, res in zip(ai_to_synth, ai_rel_paths, batch_res):
+                if not res:
+                    continue
+                dur, cues = res
+                if dur <= 0.4:
+                    continue
+                talk_items.append(
+                    {
+                        "type": "talk",
+                        "label": seg["label"],
+                        "title": seg["label"],
+                        "audio": f"{REPO_RAW_BASE}/{rel_path}?v={ts}",
+                        "duration": dur,
+                        "cues": cues,
+                    }
+                )
 
         if mixed is None:
             mixed = []

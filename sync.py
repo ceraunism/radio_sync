@@ -493,10 +493,10 @@ async def build_all():
                 "cues": cues,
             }
             if is_custom and seg.get("is_bulletin"):
+                if bulletin is None:
+                    bulletin = {**item, "id": str(ts), "at": ts}
                 if custom_repeat > 0:
                     repeat_item = {**item, "is_custom_repeat": True}
-                elif bulletin is None:
-                    bulletin = {**item, "id": str(ts), "at": ts}
             else:
                 talk_items.append(item)
 
@@ -510,8 +510,9 @@ async def build_all():
                     t_idx += 1
 
         if repeat_item and custom_repeat > 0 and mixed:
-            total_dur = sum(x["duration"] for x in mixed) or 1
-            pos = time.time() % total_dur
+            est_total = sum(x["duration"] for x in mixed) + (repeat_item["duration"] * custom_repeat)
+            pos = time.time() % (est_total or 1)
+
             cur_idx = 0
             for i, x in enumerate(mixed):
                 if pos < x["duration"]:

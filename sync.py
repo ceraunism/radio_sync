@@ -1,10 +1,12 @@
 import asyncio
+import base64
 import json
 import os
 import re
 import shutil
 import subprocess
 import time
+import wave
 from pathlib import Path
 
 import edge_tts
@@ -16,17 +18,21 @@ STATIONS = {
     "88.4": {
         "name": "Station One",
         "playlist_id": "PLebtTzZ3H-x4",
-        "voice": "en-GB-RyanNeural",
+        "gemini_voice": "Charon",
+        "style": "Deadpan, calm, dry late-night FM radio broadcaster speaking softly into a studio mic with natural unhurried pauses",
+        "edge_voice": "en-GB-OllieMultilingualNeural",
         "rate": "-4%",
     },
     "94.2": {
         "name": "Station Two",
         "playlist_id": "PLAKAKMUXfi18",
-        "voice": "en-US-GuyNeural",
-        "rate": "-2%",
+        "gemini_voice": "Kore",
+        "style": "Understated, earnest, straight-faced civic FM radio newsreader with warm natural pacing and subtle pauses",
+        "edge_voice": "en-US-AndrewMultilingualNeural",
+        "rate": "-3%",
     },
 }
-SEGMENTS_PER_STATION = 12
+SEGMENTS_PER_STATION = 6
 SONGS_BETWEEN_TALK = 1
 AUDIO_ROOT = Path("audio")
 PLAYLIST_FILE = Path("playlist.json")
@@ -143,50 +149,129 @@ def generate_absurd_scripts(station_name: str, freq: str, count: int) -> list[di
     )
     prompt = (
         f'Generate {count} completely distinct short radio segments for "{station_name}" ({freq} FM). '
-        "Each segment must have 2 to 4 crisp sentences (about 10-20 seconds read aloud) on an unrelated bizarre premise."
+        "Each segment must have 2 to 4 crisp, natural conversational sentences (about 10-18 seconds read aloud) on an unrelated bizarre premise."
     )
 
     client = genai.Client(api_key=api_key)
     schema = SegmentBatch.model_json_schema()
 
-    for model_name in ("gemini-4-hydrogen", "gemini-3.5-flash-lite"):
+    try:
+        interaction = client.interactions.create(
+            model="gemini-3.5-flash-lite",
+            input=prompt,
+            system_instruction=sys_instruction,
+            store=False,
+            response_format={
+                "type": "text",
+                "mime_type": "application/json",
+                "schema": schema,
+            },
+        )
+        raw_text = extract_interaction_text(interaction)
+        parsed = SegmentBatch.model_validate_json(raw_text)
+        out = []
+        for seg in parsed.segments[:count]:
+            lines = [clean_ascii(l) for l in seg.lines if clean_ascii(l)]
+            if lines:
+                out.append(
+                    {
+                        "label": clean_ascii(seg.label).upper()[:24] or "ON AIR",
+                        "lines": lines,
+                    }
+                )
+        print(f"Generated {len(out)} AI scripts for {freq} FM.")
+        return out
+    except Exception as exc:
+        print(f"Gemini script generation failed for {freq}: {exc}")
+        return []
+
+
+def proportional_cues(lines: list[str], duration: float) -> list:
+    cues = []
+    if not lines or duration <= 0:
+        return cues
+    total_chars = sum(len(l) for l in lines) or 1
+    cursor = 0.0
+    for l in lines:
+        span = duration * (len(l) / total_chars)
+        cues.append([round(cursor, 2), round(cursor + span, 2), l])
+        cursor += span
+    return cues
+
+
+def synthesize_gemini_tts(
+    text: str, lines: list[str], out_mp3: Path, info: dict
+) -> tuple[float, list] | None:
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return None
+
+    from google import genai
+
+    audio_client = genai.Client(
+        api_key=api_key,
+        http_options={"api_version": "v1beta"},
+    )
+    out_mp3.parent.mkdir(parents=True, exist_ok=True)
+    tmp_wav = out_mp3.with_suffix(".wav")
+
+    for model_name in ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"):
         try:
-            interaction = client.interactions.create(
-                model=model_name,
-                input=prompt,
-                system_instruction=sys_instruction,
-                store=False,
-                response_format={
-                    "type": "text",
-                    "mime_type": "application/json",
-                    "schema": schema,
-                },
+            payload = (
+                [
+                    {
+                        "type": "text",
+                        "text": text,
+                        "annotations": [
+                            {"type": "speech_metadata", "style": info["style"]}
+                        ],
+                    }
+                ]
+                if model_name == "gemini-3.8-flash-tts"
+                else f"Speak as a {info['style']}: {text}"
             )
-            raw_text = extract_interaction_text(interaction)
-            if not raw_text:
-                raise ValueError("Empty response from Interactions API")
+            interaction = audio_client.interactions.create(
+                model=model_name,
+                input=payload,
+                response_format={"type": "audio"},
+                generation_config={
+                    "speech_config": [
+                        {"language": "en-US", "voice": info["gemini_voice"]}
+                    ]
+                },
+                store=False,
+            )
+            out_audio = getattr(interaction, "output_audio", None)
+            if not out_audio or not getattr(out_audio, "data", None):
+                continue
 
-            parsed = SegmentBatch.model_validate_json(raw_text)
-            out = []
-            for seg in parsed.segments[:count]:
-                lines = [clean_ascii(l) for l in seg.lines if clean_ascii(l)]
-                if lines:
-                    out.append(
-                        {
-                            "label": clean_ascii(seg.label).upper()[:24] or "ON AIR",
-                            "lines": lines,
-                        }
-                    )
-            if out:
-                print(f"Generated {len(out)} AI scripts for {freq} FM using {model_name}.")
-                return out
+            wav_bytes = base64.b64decode(out_audio.data)
+            tmp_wav.write_bytes(wav_bytes)
+            with wave.open(str(tmp_wav), "rb") as wf:
+                duration = wf.getnframes() / float(wf.getframerate())
+
+            if shutil.which("ffmpeg"):
+                subprocess.run(
+                    [
+                        "ffmpeg", "-y", "-loglevel", "error",
+                        "-i", str(tmp_wav), "-codec:a", "libmp3lame", "-b:a", "64k",
+                        str(out_mp3),
+                    ],
+                    check=True,
+                )
+                tmp_wav.unlink(missing_ok=True)
+            else:
+                # Fallback: keep WAV if ffmpeg is unavailable
+                tmp_wav.replace(out_mp3)
+
+            return round(duration, 2), proportional_cues(lines, duration)
         except Exception as exc:
-            print(f"Gemini ({model_name}) failed for {freq}: {exc}")
+            print(f"Gemini TTS ({model_name}) fallback: {exc}")
+            tmp_wav.unlink(missing_ok=True)
+    return None
 
-    return []
 
-
-async def synthesize_segment(
+async def synthesize_edge_fallback(
     text: str, lines: list[str], out_path: Path, voice: str, rate: str
 ) -> tuple[float, list]:
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -210,16 +295,20 @@ async def synthesize_segment(
 
     out_path.write_bytes(bytes(audio_chunks))
     duration = float(MP3(str(out_path)).info.length)
-
-    if not cues and lines and duration > 0:
-        total_chars = sum(len(l) for l in lines) or 1
-        cursor = 0.0
-        for l in lines:
-            span = duration * (len(l) / total_chars)
-            cues.append([round(cursor, 2), round(cursor + span, 2), l])
-            cursor += span
-
+    if not cues:
+        cues = proportional_cues(lines, duration)
     return round(duration, 2), cues
+
+
+async def synthesize_segment(
+    text: str, lines: list[str], out_path: Path, info: dict
+) -> tuple[float, list]:
+    res = await asyncio.to_thread(synthesize_gemini_tts, text, lines, out_path, info)
+    if res:
+        return res
+    return await synthesize_edge_fallback(
+        text, lines, out_path, info["edge_voice"], info["rate"]
+    )
 
 
 def load_custom_entries(freq: str) -> list[dict]:
@@ -287,15 +376,13 @@ async def build_all():
             out_path = Path(rel_path)
 
             try:
-                dur, cues = await synthesize_segment(
-                    full_text, lines, out_path, info["voice"], info["rate"]
-                )
+                dur, cues = await synthesize_segment(full_text, lines, out_path, info)
                 if dur <= 0.4:
                     continue
                 item = {
                     "type": "talk",
                     "label": seg["label"],
-                    "title": f"{seg['label']} - {lines[0][:60]}",
+                    "title": seg["label"],
                     "audio": f"{REPO_RAW_BASE}/{rel_path}?v={ts}",
                     "duration": dur,
                     "cues": cues,

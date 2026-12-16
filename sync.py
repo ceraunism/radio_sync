@@ -2,6 +2,7 @@ import asyncio
 import base64
 import json
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -184,7 +185,65 @@ async def run_daemon_with_timeout(fn, *args, timeout_s: float = 25.0):
     return await asyncio.wait_for(fut, timeout=timeout_s)
 
 
-def generate_absurd_scripts(station_name: str, freq: str, count: int) -> list[dict]:
+TOPIC_DECK = [
+    "postal zip codes & automated mail sorting belts",
+    "highway weigh stations & asphalt expansion joints",
+    "municipal reservoir valves & floodgate gauges",
+    "airport baggage carousels & departure board flaps",
+    "elevator inspection certificates & counterweight shafts",
+    "library Dewey Decimal shelves & overdue microfiche",
+    "freight rail sidings & grain elevator chutes",
+    "parking meter coin vaults & chalk tire marks",
+    "public ferry timetables & harbor foghorns",
+    "courthouse stenographer ribbons & notary seals",
+    "weather balloon telemetry & barometric aneroids",
+    "commercial radio frequency allocations & dead-air timers",
+    "substation transformers & municipal streetlight relays",
+    "customs cargo manifests & shipping container seals",
+    "dental X-ray film badges & clinic waiting chairs",
+    "tectonic survey benchmarks & brass geodetic markers",
+    "greenhouse sprinkler manifolds & botanical seed vaults",
+    "dry-cleaning claim tickets & conveyor garment racks",
+    "automated tollbooth transponders & bridge expansion plates",
+    "observatory dome shutters & atomic clock drift logs",
+    "public swimming pool chlorine meters & lane ropes",
+    "grain futures ticker tape & silo moisture probes",
+    "lighthouse Fresnel lenses & coastal tide staffs",
+    "municipal sidewalk curb ramps & storm drain grates",
+    "office fire-door magnetic latches & stairwell signage",
+    "commercial bakery proof boxes & flour dust collectors",
+    "ski-lift haul cables & avalanche mortar logs",
+    "canal lock sluice gates & barge registration plates",
+    "wind-tunnel pitot tubes & barometric altimeters",
+    "archival microfilm splicers & county deed indexes",
+    "refrigerated warehouse gaskets & pallet barcode scanners",
+    "crosswalk pedestrian buttons & traffic signal relays",
+    "quarry blasting seismographs & gravel conveyor belts",
+    "hospital pneumatic tube canisters & floor wax buffers",
+    "salt-flat land-speed markers & desert rain gauges",
+    "subterranean steam pipes & manhole pressure lids",
+    "fish-hatchery weir counters & river turbidity sensors",
+    "laundromat coin changers & industrial lint traps",
+    "railway crossing bells & third-rail insulator boots",
+    "municipal tree-trimming permits & utility pole tags",
+]
+
+ANGLE_DECK = [
+    "Trivializing the Vast: pair an enormous natural, geographic, or astronomical system with an absurdly minor, hyper-specific clerical or millimeter-scale measurement",
+    "Broken Logic / Anti-Humor: treat an entirely ordinary, trivial, or pointless everyday occurrence as an urgent national security or scientific breakthrough",
+    "Sensory / Structural Glitch: assign an unexpected physical state, shelf life, weight, conductivity, or acoustic property to an abstract unit, rule, or category",
+    "Administrative Reclassification: report an impossible bureaucratic recall, expiration, zoning boundary, or inventory audit applied to a fixed law of physics or public utility",
+    "Precision Telemetry Overkill: deliver sterile, multi-instrument scientific confirmation of an observation that accomplishes nothing whatsoever",
+]
+
+
+def generate_absurd_scripts(
+    station_name: str,
+    freq: str,
+    count: int,
+    assigned_topics: list[str] | None = None,
+    avoid_headlines: list[str] | None = None,
+) -> list[dict]:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         print("ERROR: GEMINI_API_KEY secret is empty; skipping AI talk generation.", flush=True)
@@ -204,21 +263,37 @@ def generate_absurd_scripts(station_name: str, freq: str, count: int) -> list[di
     sys_instruction = (
         "You write deadpan, breaking-news radio bulletins that combine the cold, clinical tone of an AP News wire alert "
         "with experimental, surrealist, and anti-humor logic. "
-        "Pair a real agency, institution, or everyday object with an impossible measurement, a broken rule of reality, "
+        "Pair a real agency, institution, infrastructure, or everyday object with an impossible measurement, a broken rule of reality, "
         "or an aggressively pointless observation. "
         "STRICT RULES: "
-        "1) Use at least one angle per bulletin: "
-        "(a) Trivializing the Cosmic: huge phenomenon plus tiny, hyper-specific measurement (e.g., 'shifted three inches left'); "
-        "(b) Broken Logic / Anti-Humor: treat a completely normal or meaningless event as a massive scientific breakthrough or national emergency; "
-        "(c) Sensory / Structural Glitches: assign physical properties to abstract things (colors having weight, time having a smell, numbers expiring). "
+        "1) Follow the assigned angle and domain for each bulletin so every bulletin explores a fresh premise. "
         "2) Format for radio (~10-16 seconds read aloud, 2 to 3 short sentences, ~25-40 words total): "
         "Sentence 1 delivers the core wire headline; Sentences 2-3 add strictly sterile, matter-of-fact wire follow-up measurements, timestamps, or official status. "
         "3) Hard Cutoff: NEVER explain why it happened, never give an excuse, and never add a punchline (strictly ban 'due to', 'following', 'sparking', 'because', 'resulting in'). End cold immediately after the final factual statement. "
         "4) Zero Cute Words: Ban all whimsical, quirky, or wacky adjectives (no 'tiny', 'rogue', 'damp', 'weird', 'zany', 'bizarre', 'silly'). Use strictly cold, clinical, journalistic language. "
-        "5) Tone: Completely serious, detached, and literal; never wink at the listener, never use emojis or hashtags, and use plain ASCII punctuation."
+        "5) Banned Overused ClichÃ©s: NEVER mention the color blue, the number seven expiring, days of the week having smell or weight, oceans or galaxies shifting inches/centimeters, or the sun cooling/stopping. Invent completely original premises. "
+        "6) Tone: Completely serious, detached, and literal; never wink at the listener, never use emojis or hashtags, and use plain ASCII punctuation."
     )
+
+    rng = random.SystemRandom()
+    topics = assigned_topics or rng.sample(TOPIC_DECK, k=min(count, len(TOPIC_DECK)))
+    angles = [ANGLE_DECK[i % len(ANGLE_DECK)] for i in range(count)]
+    rng.shuffle(angles)
+    assignments = "\n".join(
+        f"- Segment {i + 1}: Subject = {topics[i % len(topics)]} | Angle = {angles[i]}"
+        for i in range(count)
+    )
+    avoid_block = ""
+    if avoid_headlines:
+        snippets = "; ".join(h[:110] for h in avoid_headlines[:12])
+        avoid_block = (
+            f"\nDO NOT repeat or echo any premise, object, or joke from these recent broadcasts: {snippets}"
+        )
+
     prompt = (
-        f'Generate {count} completely distinct deadpan breaking-news radio wire bulletins for "{station_name}" ({freq} FM). '
+        f'Generate {count} completely distinct deadpan breaking-news radio wire bulletins for "{station_name}" ({freq} FM).\n'
+        f"Use these exact unique subject/angle assignments:\n{assignments}"
+        f"{avoid_block}\n"
         "Each bulletin must be 2 to 3 crisp, clinical sentences (about 10-16 seconds read aloud) following all rules strictly."
     )
 
@@ -238,6 +313,7 @@ def generate_absurd_scripts(station_name: str, freq: str, count: int) -> list[di
                 model="gemini-3.5-flash-lite",
                 input=prompt,
                 system_instruction=sys_instruction,
+                generation_config={"seed": rng.randint(1, 2_000_000_000)},
                 store=False,
                 response_format={
                     "type": "text",
@@ -736,6 +812,16 @@ async def build_all():
 
     output = {}
     gemini_tts_failures = 0
+    rng = random.SystemRandom()
+    shuffled_topics = list(TOPIC_DECK)
+    rng.shuffle(shuffled_topics)
+    topic_cursor = 0
+    recent_headlines = []
+    for f in STATIONS:
+        for t in load_existing_talks(f):
+            cues = t.get("cues") or []
+            if cues and len(cues[0]) >= 3:
+                recent_headlines.append(str(cues[0][2]))
 
     for freq, info in STATIONS.items():
         existing_mixed = load_existing_mixed(freq)
@@ -750,7 +836,21 @@ async def build_all():
             if not songs:
                 songs = fetch_youtube_songs(freq, info["playlist_id"])
             custom_to_synth = custom_raw
-            ai_to_synth = generate_absurd_scripts(info["name"], freq, SEGMENTS_PER_STATION)
+            station_topics = [
+                shuffled_topics[(topic_cursor + i) % len(shuffled_topics)]
+                for i in range(SEGMENTS_PER_STATION)
+            ]
+            topic_cursor += SEGMENTS_PER_STATION
+            ai_to_synth = generate_absurd_scripts(
+                info["name"],
+                freq,
+                SEGMENTS_PER_STATION,
+                assigned_topics=station_topics,
+                avoid_headlines=recent_headlines,
+            )
+            for seg in ai_to_synth:
+                if seg.get("lines"):
+                    recent_headlines.insert(0, seg["lines"][0])
             mixed = None
 
         bulletin = None

@@ -24,7 +24,7 @@ STATIONS = {
         "name": "Station One",
         "playlist_id": "PLebtTzZ3H-x4",
         "gemini_voice": "Charon",
-        "style": "Deadpan, calm, dry late-night FM radio broadcaster speaking softly into a studio mic with natural unhurried pauses",
+        "style": "Cold, clinical, unhurried late-night AP wire radio newsreader speaking deadpan into a studio mic with crisp pauses",
         "edge_voice": "en-US-AndrewMultilingualNeural",
         "rate": "-4%",
     },
@@ -32,7 +32,7 @@ STATIONS = {
         "name": "Station Two",
         "playlist_id": "PLAKAKMUXfi18",
         "gemini_voice": "Kore",
-        "style": "Understated, earnest, straight-faced civic FM radio newsreader with warm natural pacing and subtle pauses",
+        "style": "Detached, literal, straight-faced civic radio wire anchor with dry journalistic pacing and crisp pauses",
         "edge_voice": "en-US-BrianMultilingualNeural",
         "rate": "-3%",
     },
@@ -170,26 +170,34 @@ def generate_absurd_scripts(station_name: str, freq: str, count: int) -> list[di
 
     class Segment(BaseModel):
         label: str = Field(
-            description="Short uppercase radio tag: CIVIC BULLETIN, WEATHER DESK, TRAFFIC, PUBLIC NOTICE, LOST AND FOUND, LATE HOST, or STATION IDENT"
+            description="Short uppercase radio news tag: WIRE ALERT, CIVIC BULLETIN, WEATHER DESK, TRAFFIC, PUBLIC NOTICE, SCIENCE BRIEF, or BREAKING"
         )
         lines: list[str] = Field(
-            description="2 to 4 short complete sentences spoken on air."
+            description="2 to 3 crisp, deadpan AP-News-style sentences read aloud (~10-16 seconds total)."
         )
 
     class SegmentBatch(BaseModel):
         segments: list[Segment]
 
     sys_instruction = (
-        "You are the late-night broadcast writer for an eccentric FM radio station. "
-        "Write completely deadpan, earnest, straight-faced radio announcer segments featuring "
-        "absurd, surreal, weirdly bureaucratic non-sequiturs that make listeners freeze and wonder what they just heard. "
-        "Treat impossible or nonsensical situations as mundane municipal decrees, weather alerts, traffic detours, "
-        "lost-and-found notices, or baffling listener dedications. "
-        "Never explain the joke, never wink, never use emojis or hashtags, and use plain ASCII punctuation."
+        "You write deadpan, breaking-news radio bulletins that combine the cold, clinical tone of an AP News wire alert "
+        "with experimental, surrealist, and anti-humor logic. "
+        "Pair a real agency, institution, or everyday object with an impossible measurement, a broken rule of reality, "
+        "or an aggressively pointless observation. "
+        "STRICT RULES: "
+        "1) Use at least one angle per bulletin: "
+        "(a) Trivializing the Cosmic: huge phenomenon plus tiny, hyper-specific measurement (e.g., 'shifted three inches left'); "
+        "(b) Broken Logic / Anti-Humor: treat a completely normal or meaningless event as a massive scientific breakthrough or national emergency; "
+        "(c) Sensory / Structural Glitches: assign physical properties to abstract things (colors having weight, time having a smell, numbers expiring). "
+        "2) Format for radio (~10-16 seconds read aloud, 2 to 3 short sentences, ~25-40 words total): "
+        "Sentence 1 delivers the core wire headline; Sentences 2-3 add strictly sterile, matter-of-fact wire follow-up measurements, timestamps, or official status. "
+        "3) Hard Cutoff: NEVER explain why it happened, never give an excuse, and never add a punchline (strictly ban 'due to', 'following', 'sparking', 'because', 'resulting in'). End cold immediately after the final factual statement. "
+        "4) Zero Cute Words: Ban all whimsical, quirky, or wacky adjectives (no 'tiny', 'rogue', 'damp', 'weird', 'zany', 'bizarre', 'silly'). Use strictly cold, clinical, journalistic language. "
+        "5) Tone: Completely serious, detached, and literal; never wink at the listener, never use emojis or hashtags, and use plain ASCII punctuation."
     )
     prompt = (
-        f'Generate {count} completely distinct short radio segments for "{station_name}" ({freq} FM). '
-        "Each segment must have 2 to 4 crisp, natural conversational sentences (about 10-18 seconds read aloud) on an unrelated bizarre premise."
+        f'Generate {count} completely distinct deadpan breaking-news radio wire bulletins for "{station_name}" ({freq} FM). '
+        "Each bulletin must be 2 to 3 crisp, clinical sentences (about 10-16 seconds read aloud) following all rules strictly."
     )
 
     print(f"[{freq}] Generating {count} AI scripts with gemini-3.5-flash-lite...", flush=True)

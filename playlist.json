@@ -2140,6 +2140,21 @@
       },
       {
         "type": "talk",
+        "label": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "title": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797443572",
+        "duration": 10.18,
+        "cues": [
+          [
+            0.0,
+            9.66,
+            "niru i fucking love you so fucking much( mwahhhhhh) kikikiki"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "SCIENCE BRIEF",
         "title": "SCIENCE BRIEF",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797424350",
@@ -2167,6 +2182,21 @@
         "id": "s6GIT4RhFv0",
         "title": "Snow (Hey Oh)",
         "duration": 335
+      },
+      {
+        "type": "talk",
+        "label": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "title": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797443572",
+        "duration": 10.18,
+        "cues": [
+          [
+            0.0,
+            9.66,
+            "niru i fucking love you so fucking much( mwahhhhhh) kikikiki"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -2200,6 +2230,21 @@
       },
       {
         "type": "talk",
+        "label": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "title": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797443572",
+        "duration": 10.18,
+        "cues": [
+          [
+            0.0,
+            9.66,
+            "niru i fucking love you so fucking much( mwahhhhhh) kikikiki"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "WEATHER DESK",
         "title": "WEATHER DESK",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797424350",
@@ -2227,6 +2272,21 @@
         "id": "XT4pwRi2JmY",
         "title": "I Want To Hold Your Hand (Remastered 2009)",
         "duration": 147
+      },
+      {
+        "type": "talk",
+        "label": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "title": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797443572",
+        "duration": 10.18,
+        "cues": [
+          [
+            0.0,
+            9.66,
+            "niru i fucking love you so fucking much( mwahhhhhh) kikikiki"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -2260,6 +2320,21 @@
       },
       {
         "type": "talk",
+        "label": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "title": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797443572",
+        "duration": 10.18,
+        "cues": [
+          [
+            0.0,
+            9.66,
+            "niru i fucking love you so fucking much( mwahhhhhh) kikikiki"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "WIRE ALERT",
         "title": "WIRE ALERT",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797424350",
@@ -2290,6 +2365,21 @@
       },
       {
         "type": "talk",
+        "label": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "title": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797443572",
+        "duration": 10.18,
+        "cues": [
+          [
+            0.0,
+            9.66,
+            "niru i fucking love you so fucking much( mwahhhhhh) kikikiki"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "SCIENCE BRIEF",
         "title": "SCIENCE BRIEF",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797424350",
@@ -2317,6 +2407,21 @@
         "id": "3hoipXdhRSc",
         "title": "The Happiest Days of Our Lives",
         "duration": 111
+      },
+      {
+        "type": "talk",
+        "label": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "title": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797443572",
+        "duration": 10.18,
+        "cues": [
+          [
+            0.0,
+            9.66,
+            "niru i fucking love you so fucking much( mwahhhhhh) kikikiki"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -5312,7 +5417,23 @@
           ]
         ]
       }
-    ]
+    ],
+    "bulletin": {
+      "type": "talk",
+      "label": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+      "title": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+      "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797443572",
+      "duration": 10.18,
+      "cues": [
+        [
+          0.0,
+          9.66,
+          "niru i fucking love you so fucking much( mwahhhhhh) kikikiki"
+        ]
+      ],
+      "id": "1797443572",
+      "at": 1797443572
+    }
   },
   "94.2": {
     "name": "Station Two",
@@ -7215,6 +7336,21 @@
       },
       {
         "type": "talk",
+        "label": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "title": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797443572",
+        "duration": 9.31,
+        "cues": [
+          [
+            0.0,
+            8.79,
+            "niru i fucking love you so fucking much( mwahhhhhh) kikikiki"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "WEATHER DESK",
         "title": "WEATHER DESK",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/seg_03.mp3?v=1797424350",
@@ -7242,6 +7378,21 @@
         "id": "nujn6wbr-e8",
         "title": "As It Was",
         "duration": 168
+      },
+      {
+        "type": "talk",
+        "label": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "title": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797443572",
+        "duration": 9.31,
+        "cues": [
+          [
+            0.0,
+            8.79,
+            "niru i fucking love you so fucking much( mwahhhhhh) kikikiki"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -7275,6 +7426,21 @@
       },
       {
         "type": "talk",
+        "label": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "title": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797443572",
+        "duration": 9.31,
+        "cues": [
+          [
+            0.0,
+            8.79,
+            "niru i fucking love you so fucking much( mwahhhhhh) kikikiki"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "BREAKING",
         "title": "BREAKING",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/seg_00.mp3?v=1797424350",
@@ -7302,6 +7468,21 @@
         "id": "88mooKbT61A",
         "title": "My Kind of Woman",
         "duration": 191
+      },
+      {
+        "type": "talk",
+        "label": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "title": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797443572",
+        "duration": 9.31,
+        "cues": [
+          [
+            0.0,
+            8.79,
+            "niru i fucking love you so fucking much( mwahhhhhh) kikikiki"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -7335,6 +7516,21 @@
       },
       {
         "type": "talk",
+        "label": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "title": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797443572",
+        "duration": 9.31,
+        "cues": [
+          [
+            0.0,
+            8.79,
+            "niru i fucking love you so fucking much( mwahhhhhh) kikikiki"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "CIVIC BULLETIN",
         "title": "CIVIC BULLETIN",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/seg_02.mp3?v=1797424350",
@@ -7365,6 +7561,21 @@
       },
       {
         "type": "talk",
+        "label": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "title": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797443572",
+        "duration": 9.31,
+        "cues": [
+          [
+            0.0,
+            8.79,
+            "niru i fucking love you so fucking much( mwahhhhhh) kikikiki"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "WEATHER DESK",
         "title": "WEATHER DESK",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/seg_03.mp3?v=1797424350",
@@ -7392,6 +7603,21 @@
         "id": "Z_bRcz9ujIw",
         "title": "Taking What's Not Yours",
         "duration": 206
+      },
+      {
+        "type": "talk",
+        "label": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "title": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797443572",
+        "duration": 9.31,
+        "cues": [
+          [
+            0.0,
+            8.79,
+            "niru i fucking love you so fucking much( mwahhhhhh) kikikiki"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -15007,6 +15233,22 @@
           ]
         ]
       }
-    ]
+    ],
+    "bulletin": {
+      "type": "talk",
+      "label": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+      "title": "HELLOOO JI (KIKIKI \ud83d\ude08)",
+      "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797443572",
+      "duration": 9.31,
+      "cues": [
+        [
+          0.0,
+          8.79,
+          "niru i fucking love you so fucking much( mwahhhhhh) kikikiki"
+        ]
+      ],
+      "id": "1797443572",
+      "at": 1797443572
+    }
   }
 }

@@ -59,6 +59,17 @@ def clean_ascii(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def get_ffmpeg_exe() -> str | None:
+    exe = shutil.which("ffmpeg")
+    if exe:
+        return exe
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return None
+
+
 def split_sentences(text: str) -> list[str]:
     parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", clean_ascii(text)) if p.strip()]
     return parts or [clean_ascii(text)]
@@ -254,10 +265,13 @@ def proportional_cues(lines: list[str], duration: float) -> list:
     return cues
 
 
-def detect_silences(wav_path: Path, total_dur: float, noise_db: str = "-32dB", min_d: float = 0.22) -> list[tuple[float, float, float]]:
+def detect_silences(
+    wav_path: Path, total_dur: float, noise_db: str = "-32dB", min_d: float = 0.22, ffmpeg_exe: str | None = None
+) -> list[tuple[float, float, float]]:
+    ff = ffmpeg_exe or get_ffmpeg_exe() or "ffmpeg"
     res = subprocess.run(
         [
-            "ffmpeg", "-hide_banner", "-nostats",
+            ff, "-hide_banner", "-nostats",
             "-i", str(wav_path),
             "-af", f"silencedetect=noise={noise_db}:d={min_d}",
             "-f", "null", "-",
@@ -356,13 +370,17 @@ def extract_audio_b64(interaction) -> str | None:
 def synthesize_gemini_batch(
     segs: list[dict], out_paths: list[Path], info: dict, audio_client
 ) -> list[tuple[float, list]] | None:
-    if not segs or not shutil.which("ffmpeg"):
+    if not segs:
         return None
     if len(segs) == 1:
         single = synthesize_gemini_tts(
             " ".join(segs[0]["lines"]), segs[0]["lines"], out_paths[0], info, audio_client
         )
         return [single] if single else None
+    ff = get_ffmpeg_exe()
+    if not ff:
+        print("  ffmpeg not found (install imageio-ffmpeg or system ffmpeg); skipping batch split.", flush=True)
+        return None
 
     out_paths[0].parent.mkdir(parents=True, exist_ok=True)
     batch_wav = out_paths[0].parent / "_batch.wav"
@@ -407,10 +425,10 @@ def synthesize_gemini_batch(
                 total_dur = wf.getnframes() / float(wf.getframerate())
 
             seg_lens = [len(" ".join(s["lines"])) for s in segs]
-            silences = detect_silences(batch_wav, total_dur, noise_db="-32dB", min_d=0.22)
+            silences = detect_silences(batch_wav, total_dur, noise_db="-32dB", min_d=0.22, ffmpeg_exe=ff)
             chosen = choose_split_silences(silences, seg_lens, total_dur)
             if chosen is None:
-                silences = detect_silences(batch_wav, total_dur, noise_db="-28dB", min_d=0.14)
+                silences = detect_silences(batch_wav, total_dur, noise_db="-28dB", min_d=0.14, ffmpeg_exe=ff)
                 chosen = choose_split_silences(silences, seg_lens, total_dur)
             if chosen is None:
                 print(
@@ -433,7 +451,7 @@ def synthesize_gemini_batch(
                 fade_out_st = max(0.0, span - 0.02)
                 subprocess.run(
                     [
-                        "ffmpeg", "-y", "-loglevel", "error",
+                        ff, "-y", "-loglevel", "error",
                         "-ss", f"{b_start:.3f}", "-t", f"{span:.3f}",
                         "-i", str(batch_wav),
                         "-af", f"afade=t=in:d=0.02,afade=t=out:st={fade_out_st:.3f}:d=0.02,apad=pad_dur=0.5",
@@ -500,10 +518,11 @@ def synthesize_gemini_tts(
             with wave.open(str(tmp_wav), "rb") as wf:
                 speech_dur = wf.getnframes() / float(wf.getframerate())
 
-            if shutil.which("ffmpeg"):
+            ff = get_ffmpeg_exe()
+            if ff:
                 subprocess.run(
                     [
-                        "ffmpeg", "-y", "-loglevel", "error",
+                        ff, "-y", "-loglevel", "error",
                         "-i", str(tmp_wav),
                         "-af", "apad=pad_dur=0.5",
                         "-codec:a", "libmp3lame", "-b:a", "64k",
@@ -569,10 +588,11 @@ async def synthesize_edge_fallback(
     raw_mp3.write_bytes(bytes(audio_chunks))
     speech_dur = float(MP3(str(raw_mp3)).info.length)
 
-    if shutil.which("ffmpeg"):
+    ff = get_ffmpeg_exe()
+    if ff:
         subprocess.run(
             [
-                "ffmpeg", "-y", "-loglevel", "error",
+                ff, "-y", "-loglevel", "error",
                 "-i", str(raw_mp3),
                 "-af", "apad=pad_dur=0.5",
                 "-codec:a", "libmp3lame", "-b:a", "64k",
@@ -641,7 +661,7 @@ async def build_all():
             api_key=api_key,
             http_options=types.HttpOptions(
                 api_version="v1beta",
-                timeout=40_000,
+                timeout=50_000,
                 retry_options=types.HttpRetryOptions(attempts=1),
             ),
         )
@@ -743,7 +763,7 @@ async def build_all():
                 print(f"[{freq}] Synthesizing {len(ai_to_synth)} AI clips in 1 Gemini TTS batch call...", flush=True)
                 try:
                     batch_res = await run_daemon_with_timeout(
-                        synthesize_gemini_batch, ai_to_synth, ai_out_paths, info, audio_client, timeout_s=90.0
+                        synthesize_gemini_batch, ai_to_synth, ai_out_paths, info, audio_client, timeout_s=110.0
                     )
                 except Exception as exc:
                     print(f"  Gemini TTS batch timed out/errored: {repr(exc)}", flush=True)

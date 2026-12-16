@@ -340,6 +340,19 @@ def choose_split_silences(
     return [silences[i] for i in chosen_idx]
 
 
+def extract_audio_b64(interaction) -> str | None:
+    out_audio = getattr(interaction, "output_audio", None)
+    if out_audio and getattr(out_audio, "data", None):
+        return out_audio.data
+    for out in getattr(interaction, "outputs", None) or []:
+        if getattr(out, "type", None) == "audio" and getattr(out, "data", None):
+            return out.data
+        for blk in getattr(out, "content", None) or []:
+            if getattr(blk, "type", None) == "audio" and getattr(blk, "data", None):
+                return blk.data
+    return None
+
+
 def synthesize_gemini_batch(
     segs: list[dict], out_paths: list[Path], info: dict, audio_client
 ) -> list[tuple[float, list]] | None:
@@ -353,84 +366,96 @@ def synthesize_gemini_batch(
 
     out_paths[0].parent.mkdir(parents=True, exist_ok=True)
     batch_wav = out_paths[0].parent / "_batch.wav"
-    joined_text = "\n\n...\n\n".join(" ".join(s["lines"]) for s in segs)
+    joined_text = "\n\n".join(" ".join(s["lines"]) for s in segs)
 
-    try:
-        payload = [
-            {
-                "type": "text",
-                "text": joined_text,
-                "annotations": [
-                    {
-                        "type": "speech_metadata",
-                        "style": f"{info['style']}. Pause clearly for a full second between each separate paragraph.",
-                    }
-                ],
-            }
-        ]
-        interaction = audio_client.interactions.create(
-            model="gemini-3.8-flash-tts",
-            input=payload,
-            response_format={"type": "audio"},
-            generation_config={
-                "speech_config": [
-                    {"language": "en-US", "voice": info["gemini_voice"]}
-                ]
-            },
-            store=False,
-        )
-        out_audio = getattr(interaction, "output_audio", None)
-        if not out_audio or not getattr(out_audio, "data", None):
-            return None
-
-        batch_wav.write_bytes(base64.b64decode(out_audio.data))
-        with wave.open(str(batch_wav), "rb") as wf:
-            total_dur = wf.getnframes() / float(wf.getframerate())
-
-        seg_lens = [len(" ".join(s["lines"])) for s in segs]
-        silences = detect_silences(batch_wav, total_dur, noise_db="-32dB", min_d=0.22)
-        chosen = choose_split_silences(silences, seg_lens, total_dur)
-        if chosen is None:
-            silences = detect_silences(batch_wav, total_dur, noise_db="-28dB", min_d=0.14)
-            chosen = choose_split_silences(silences, seg_lens, total_dur)
-        if chosen is None:
-            print(f"  Batch WAV ({total_dur:.1f}s) lacked {len(segs) - 1} clean split pauses; falling back.", flush=True)
-            return None
-
-        bounds = []
-        cur_start = 0.0
-        for s_t, e_t, _ in chosen:
-            cut_end = min(e_t, s_t + 0.12)
-            bounds.append((cur_start, cut_end))
-            cur_start = max(s_t, e_t - 0.08)
-        bounds.append((cur_start, total_dur))
-
-        results = []
-        for idx, (seg, out_mp3, (b_start, b_end)) in enumerate(zip(segs, out_paths, bounds)):
-            span = max(0.5, b_end - b_start)
-            fade_out_st = max(0.0, span - 0.02)
-            subprocess.run(
-                [
-                    "ffmpeg", "-y", "-loglevel", "error",
-                    "-ss", f"{b_start:.3f}", "-t", f"{span:.3f}",
-                    "-i", str(batch_wav),
-                    "-af", f"afade=t=in:d=0.02,afade=t=out:st={fade_out_st:.3f}:d=0.02,apad=pad_dur=0.5",
-                    "-codec:a", "libmp3lame", "-b:a", "64k",
-                    str(out_mp3),
-                ],
-                check=True,
-                timeout=20,
+    for model_name in ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"):
+        try:
+            payload = [
+                {
+                    "type": "text",
+                    "text": joined_text,
+                    "annotations": [
+                        {
+                            "type": "speech_metadata",
+                            "style": f"{info['style']}. Pause clearly between paragraphs.",
+                        }
+                    ],
+                }
+            ]
+            interaction = audio_client.interactions.create(
+                model=model_name,
+                input=payload,
+                response_format={"type": "audio"},
+                generation_config={
+                    "speech_config": [
+                        {"language": "en-US", "voice": info["gemini_voice"]}
+                    ]
+                },
+                store=False,
             )
-            dur = float(MP3(str(out_mp3)).info.length)
-            results.append((round(dur, 2), proportional_cues(seg["lines"], span)))
+            audio_b64 = extract_audio_b64(interaction)
+            if not audio_b64:
+                print(
+                    f"  Gemini TTS batch ({model_name}) returned no audio "
+                    f"(status={getattr(interaction, 'status', None)}, error={getattr(interaction, 'error', None)}).",
+                    flush=True,
+                )
+                continue
 
-        print(f"  Split 1 Gemini TTS batch ({total_dur:.1f}s) into {len(results)} clips cleanly.", flush=True)
-        return results
-    except Exception as exc:
-        print(f"  Gemini TTS batch failed: {exc}", flush=True)
-        return None
-    finally:
-        batch_wav.unlink(missing_ok=True)
+            batch_wav.write_bytes(base64.b64decode(audio_b64))
+            with wave.open(str(batch_wav), "rb") as wf:
+                total_dur = wf.getnframes() / float(wf.getframerate())
+
+            seg_lens = [len(" ".join(s["lines"])) for s in segs]
+            silences = detect_silences(batch_wav, total_dur, noise_db="-32dB", min_d=0.22)
+            chosen = choose_split_silences(silences, seg_lens, total_dur)
+            if chosen is None:
+                silences = detect_silences(batch_wav, total_dur, noise_db="-28dB", min_d=0.14)
+                chosen = choose_split_silences(silences, seg_lens, total_dur)
+            if chosen is None:
+                print(
+                    f"  Batch WAV ({model_name}, {total_dur:.1f}s) lacked {len(segs) - 1} clean split pauses.",
+                    flush=True,
+                )
+                return None
+
+            bounds = []
+            cur_start = 0.0
+            for s_t, e_t, _ in chosen:
+                cut_end = min(e_t, s_t + 0.12)
+                bounds.append((cur_start, cut_end))
+                cur_start = max(s_t, e_t - 0.08)
+            bounds.append((cur_start, total_dur))
+
+            results = []
+            for seg, out_mp3, (b_start, b_end) in zip(segs, out_paths, bounds):
+                span = max(0.5, b_end - b_start)
+                fade_out_st = max(0.0, span - 0.02)
+                subprocess.run(
+                    [
+                        "ffmpeg", "-y", "-loglevel", "error",
+                        "-ss", f"{b_start:.3f}", "-t", f"{span:.3f}",
+                        "-i", str(batch_wav),
+                        "-af", f"afade=t=in:d=0.02,afade=t=out:st={fade_out_st:.3f}:d=0.02,apad=pad_dur=0.5",
+                        "-codec:a", "libmp3lame", "-b:a", "64k",
+                        str(out_mp3),
+                    ],
+                    check=True,
+                    timeout=20,
+                )
+                dur = float(MP3(str(out_mp3)).info.length)
+                results.append((round(dur, 2), proportional_cues(seg["lines"], span)))
+
+            print(
+                f"  Split 1 {model_name} batch ({total_dur:.1f}s) into {len(results)} clips cleanly.",
+                flush=True,
+            )
+            return results
+        except Exception as exc:
+            print(f"  Gemini TTS batch ({model_name}) failed: {repr(exc)}", flush=True)
+        finally:
+            batch_wav.unlink(missing_ok=True)
+    return None
 
 
 def synthesize_gemini_tts(
@@ -439,59 +464,65 @@ def synthesize_gemini_tts(
     out_mp3.parent.mkdir(parents=True, exist_ok=True)
     tmp_wav = out_mp3.with_suffix(".wav")
 
-    try:
-        payload = [
-            {
-                "type": "text",
-                "text": text,
-                "annotations": [
-                    {"type": "speech_metadata", "style": info["style"]}
-                ],
-            }
-        ]
-        interaction = audio_client.interactions.create(
-            model="gemini-3.8-flash-tts",
-            input=payload,
-            response_format={"type": "audio"},
-            generation_config={
-                "speech_config": [
-                    {"language": "en-US", "voice": info["gemini_voice"]}
-                ]
-            },
-            store=False,
-        )
-        out_audio = getattr(interaction, "output_audio", None)
-        if not out_audio or not getattr(out_audio, "data", None):
-            return None
-
-        wav_bytes = base64.b64decode(out_audio.data)
-        tmp_wav.write_bytes(wav_bytes)
-        with wave.open(str(tmp_wav), "rb") as wf:
-            speech_dur = wf.getnframes() / float(wf.getframerate())
-
-        if shutil.which("ffmpeg"):
-            subprocess.run(
-                [
-                    "ffmpeg", "-y", "-loglevel", "error",
-                    "-i", str(tmp_wav),
-                    "-af", "apad=pad_dur=0.5",
-                    "-codec:a", "libmp3lame", "-b:a", "64k",
-                    str(out_mp3),
-                ],
-                check=True,
-                timeout=20,
+    for model_name in ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"):
+        try:
+            payload = [
+                {
+                    "type": "text",
+                    "text": text,
+                    "annotations": [
+                        {"type": "speech_metadata", "style": info["style"]}
+                    ],
+                }
+            ]
+            interaction = audio_client.interactions.create(
+                model=model_name,
+                input=payload,
+                response_format={"type": "audio"},
+                generation_config={
+                    "speech_config": [
+                        {"language": "en-US", "voice": info["gemini_voice"]}
+                    ]
+                },
+                store=False,
             )
-            tmp_wav.unlink(missing_ok=True)
-            duration = float(MP3(str(out_mp3)).info.length)
-        else:
-            tmp_wav.replace(out_mp3)
-            duration = speech_dur
+            audio_b64 = extract_audio_b64(interaction)
+            if not audio_b64:
+                print(
+                    f"  Gemini TTS ({model_name}) returned no audio "
+                    f"(status={getattr(interaction, 'status', None)}, error={getattr(interaction, 'error', None)}).",
+                    flush=True,
+                )
+                continue
 
-        return round(duration, 2), proportional_cues(lines, speech_dur)
-    except Exception as exc:
-        print(f"  Gemini TTS failed: {exc}", flush=True)
-        tmp_wav.unlink(missing_ok=True)
-        return None
+            wav_bytes = base64.b64decode(audio_b64)
+            tmp_wav.write_bytes(wav_bytes)
+            with wave.open(str(tmp_wav), "rb") as wf:
+                speech_dur = wf.getnframes() / float(wf.getframerate())
+
+            if shutil.which("ffmpeg"):
+                subprocess.run(
+                    [
+                        "ffmpeg", "-y", "-loglevel", "error",
+                        "-i", str(tmp_wav),
+                        "-af", "apad=pad_dur=0.5",
+                        "-codec:a", "libmp3lame", "-b:a", "64k",
+                        str(out_mp3),
+                    ],
+                    check=True,
+                    timeout=20,
+                )
+                tmp_wav.unlink(missing_ok=True)
+                duration = float(MP3(str(out_mp3)).info.length)
+            else:
+                tmp_wav.replace(out_mp3)
+                duration = speech_dur
+
+            return round(duration, 2), proportional_cues(lines, speech_dur)
+        except Exception as exc:
+            print(f"  Gemini TTS ({model_name}) failed: {repr(exc)}", flush=True)
+            tmp_wav.unlink(missing_ok=True)
+    return None
 
 
 async def synthesize_edge_fallback(
@@ -499,11 +530,11 @@ async def synthesize_edge_fallback(
 ) -> tuple[float, list]:
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    async def _run():
+    async def _run(use_voice: str):
         try:
-            comm = edge_tts.Communicate(text, voice, rate=rate, boundary="SentenceBoundary")
+            comm = edge_tts.Communicate(text, use_voice, rate=rate, boundary="SentenceBoundary")
         except TypeError:
-            comm = edge_tts.Communicate(text, voice, rate=rate)
+            comm = edge_tts.Communicate(text, use_voice, rate=rate)
 
         cues = []
         audio_chunks = bytearray()
@@ -522,15 +553,16 @@ async def synthesize_edge_fallback(
     cues = []
     audio_chunks = bytearray()
     last_exc = None
-    for attempt in range(2):
+    voices_to_try = [voice, "en-US-ChristopherNeural" if voice != "en-US-ChristopherNeural" else "en-US-BrianMultilingualNeural"]
+    for attempt, use_voice in enumerate(voices_to_try):
         try:
-            cues, audio_chunks = await asyncio.wait_for(_run(), timeout=25)
+            cues, audio_chunks = await asyncio.wait_for(_run(use_voice), timeout=20)
             if audio_chunks:
                 break
         except Exception as exc:
             last_exc = exc
             if attempt == 0:
-                await asyncio.sleep(1.0)
+                await asyncio.sleep(0.8)
     if not audio_chunks:
         raise last_exc or RuntimeError("Edge TTS returned empty audio")
     raw_mp3 = out_path.with_suffix(".raw.mp3")
@@ -609,7 +641,7 @@ async def build_all():
             api_key=api_key,
             http_options=types.HttpOptions(
                 api_version="v1beta",
-                timeout=50_000,
+                timeout=40_000,
                 retry_options=types.HttpRetryOptions(attempts=1),
             ),
         )
@@ -665,10 +697,10 @@ async def build_all():
             if audio_client and gemini_tts_failures < 2:
                 try:
                     res = await run_daemon_with_timeout(
-                        synthesize_gemini_tts, full_text, lines, out_path, info, audio_client, timeout_s=25.0
+                        synthesize_gemini_tts, full_text, lines, out_path, info, audio_client, timeout_s=45.0
                     )
                 except Exception as exc:
-                    print(f"  Gemini TTS timed out/errored: {exc}", flush=True)
+                    print(f"  Gemini TTS timed out/errored: {repr(exc)}", flush=True)
                 if res is None:
                     gemini_tts_failures += 1
 
@@ -678,7 +710,7 @@ async def build_all():
                         full_text, lines, out_path, info["edge_voice"], info["rate"]
                     )
                 except Exception as exc:
-                    print(f"  Edge TTS failed for {freq} custom #{idx}: {exc}", flush=True)
+                    print(f"  Edge TTS failed for {freq} custom #{idx}: {repr(exc)}", flush=True)
                     continue
 
             dur, cues = res
@@ -711,10 +743,10 @@ async def build_all():
                 print(f"[{freq}] Synthesizing {len(ai_to_synth)} AI clips in 1 Gemini TTS batch call...", flush=True)
                 try:
                     batch_res = await run_daemon_with_timeout(
-                        synthesize_gemini_batch, ai_to_synth, ai_out_paths, info, audio_client, timeout_s=55.0
+                        synthesize_gemini_batch, ai_to_synth, ai_out_paths, info, audio_client, timeout_s=90.0
                     )
                 except Exception as exc:
-                    print(f"  Gemini TTS batch timed out/errored: {exc}", flush=True)
+                    print(f"  Gemini TTS batch timed out/errored: {repr(exc)}", flush=True)
                 if batch_res is None:
                     gemini_tts_failures += 1
 
@@ -728,7 +760,7 @@ async def build_all():
                         )
                         batch_res.append(r)
                     except Exception as exc:
-                        print(f"  Edge TTS failed for {freq} seg #{idx}: {exc}", flush=True)
+                        print(f"  Edge TTS failed for {freq} seg #{idx}: {repr(exc)}", flush=True)
                         batch_res.append(None)
 
             for seg, rel_path, res in zip(ai_to_synth, ai_rel_paths, batch_res):

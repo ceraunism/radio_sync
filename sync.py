@@ -511,7 +511,20 @@ async def synthesize_edge_fallback(
                     cues.append([round(start, 2), round(start + dur, 2), line_txt])
         return cues, audio_chunks
 
-    cues, audio_chunks = await asyncio.wait_for(_run(), timeout=20)
+    cues = []
+    audio_chunks = bytearray()
+    last_exc = None
+    for attempt in range(2):
+        try:
+            cues, audio_chunks = await asyncio.wait_for(_run(), timeout=25)
+            if audio_chunks:
+                break
+        except Exception as exc:
+            last_exc = exc
+            if attempt == 0:
+                await asyncio.sleep(1.0)
+    if not audio_chunks:
+        raise last_exc or RuntimeError("Edge TTS returned empty audio")
     raw_mp3 = out_path.with_suffix(".raw.mp3")
     raw_mp3.write_bytes(bytes(audio_chunks))
     speech_dur = float(MP3(str(raw_mp3)).info.length)

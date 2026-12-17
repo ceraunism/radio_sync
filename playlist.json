@@ -1285,6 +1285,21 @@
       },
       {
         "type": "talk",
+        "label": "HEY ANAND",
+        "title": "HEY ANAND",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797502597",
+        "duration": 5.88,
+        "cues": [
+          [
+            0.0,
+            5.36,
+            "this is the end : a message from Universe two"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "CIVIC BULLETIN",
         "title": "CIVIC BULLETIN",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797496620",
@@ -1307,6 +1322,21 @@
         "id": "yYDh7lyqwms",
         "title": "All My Love (1990 Remaster)",
         "duration": 352
+      },
+      {
+        "type": "talk",
+        "label": "HEY ANAND",
+        "title": "HEY ANAND",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797502597",
+        "duration": 5.88,
+        "cues": [
+          [
+            0.0,
+            5.36,
+            "this is the end : a message from Universe two"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -1335,6 +1365,21 @@
       },
       {
         "type": "talk",
+        "label": "HEY ANAND",
+        "title": "HEY ANAND",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797502597",
+        "duration": 5.88,
+        "cues": [
+          [
+            0.0,
+            5.36,
+            "this is the end : a message from Universe two"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "WEATHER DESK",
         "title": "WEATHER DESK",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797496620",
@@ -1357,6 +1402,21 @@
         "id": "0bcIjILqORM",
         "title": "Whole Lotta Love (Remaster)",
         "duration": 335
+      },
+      {
+        "type": "talk",
+        "label": "HEY ANAND",
+        "title": "HEY ANAND",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797502597",
+        "duration": 5.88,
+        "cues": [
+          [
+            0.0,
+            5.36,
+            "this is the end : a message from Universe two"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -1385,6 +1445,21 @@
       },
       {
         "type": "talk",
+        "label": "HEY ANAND",
+        "title": "HEY ANAND",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797502597",
+        "duration": 5.88,
+        "cues": [
+          [
+            0.0,
+            5.36,
+            "this is the end : a message from Universe two"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "SCIENCE BRIEF",
         "title": "SCIENCE BRIEF",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797496620",
@@ -1410,6 +1485,21 @@
       },
       {
         "type": "talk",
+        "label": "HEY ANAND",
+        "title": "HEY ANAND",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797502597",
+        "duration": 5.88,
+        "cues": [
+          [
+            0.0,
+            5.36,
+            "this is the end : a message from Universe two"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "CIVIC BULLETIN",
         "title": "CIVIC BULLETIN",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797496620",
@@ -1432,6 +1522,21 @@
         "id": "A__cH65WRvE",
         "title": "Californication",
         "duration": 330
+      },
+      {
+        "type": "talk",
+        "label": "HEY ANAND",
+        "title": "HEY ANAND",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797502597",
+        "duration": 5.88,
+        "cues": [
+          [
+            0.0,
+            5.36,
+            "this is the end : a message from Universe two"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -4427,7 +4532,23 @@
           ]
         ]
       }
-    ]
+    ],
+    "bulletin": {
+      "type": "talk",
+      "label": "HEY ANAND",
+      "title": "HEY ANAND",
+      "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797502597",
+      "duration": 5.88,
+      "cues": [
+        [
+          0.0,
+          5.36,
+          "this is the end : a message from Universe two"
+        ]
+      ],
+      "id": "1797502597",
+      "at": 1797502597
+    }
   },
   "94.2": {
     "name": "Station Two",
@@ -8690,6 +8811,21 @@
       },
       {
         "type": "talk",
+        "label": "HEY ANAND",
+        "title": "HEY ANAND",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797502597",
+        "duration": 4.8,
+        "cues": [
+          [
+            0.0,
+            4.28,
+            "this is the end : a message from Universe two"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "CIVIC BULLETIN",
         "title": "CIVIC BULLETIN",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/seg_00.mp3?v=1797496620",
@@ -8712,6 +8848,21 @@
         "id": "cULQhvuq1Zc",
         "title": "Sweater Weather",
         "duration": 241
+      },
+      {
+        "type": "talk",
+        "label": "HEY ANAND",
+        "title": "HEY ANAND",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797502597",
+        "duration": 4.8,
+        "cues": [
+          [
+            0.0,
+            4.28,
+            "this is the end : a message from Universe two"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -8740,6 +8891,21 @@
       },
       {
         "type": "talk",
+        "label": "HEY ANAND",
+        "title": "HEY ANAND",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797502597",
+        "duration": 4.8,
+        "cues": [
+          [
+            0.0,
+            4.28,
+            "this is the end : a message from Universe two"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "PUBLIC NOTICE",
         "title": "PUBLIC NOTICE",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/seg_02.mp3?v=1797496620",
@@ -8762,6 +8928,21 @@
         "id": "XIt3pgvhmM0",
         "title": "Nothing's New",
         "duration": 211
+      },
+      {
+        "type": "talk",
+        "label": "HEY ANAND",
+        "title": "HEY ANAND",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797502597",
+        "duration": 4.8,
+        "cues": [
+          [
+            0.0,
+            4.28,
+            "this is the end : a message from Universe two"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -8790,6 +8971,21 @@
       },
       {
         "type": "talk",
+        "label": "HEY ANAND",
+        "title": "HEY ANAND",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797502597",
+        "duration": 4.8,
+        "cues": [
+          [
+            0.0,
+            4.28,
+            "this is the end : a message from Universe two"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "BREAKING",
         "title": "BREAKING",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/seg_04.mp3?v=1797496620",
@@ -8815,6 +9011,21 @@
       },
       {
         "type": "talk",
+        "label": "HEY ANAND",
+        "title": "HEY ANAND",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797502597",
+        "duration": 4.8,
+        "cues": [
+          [
+            0.0,
+            4.28,
+            "this is the end : a message from Universe two"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "CIVIC BULLETIN",
         "title": "CIVIC BULLETIN",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/seg_00.mp3?v=1797496620",
@@ -8837,6 +9048,21 @@
         "id": "dQyO61aRyCU",
         "title": "i was all over her",
         "duration": 162
+      },
+      {
+        "type": "talk",
+        "label": "HEY ANAND",
+        "title": "HEY ANAND",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797502597",
+        "duration": 4.8,
+        "cues": [
+          [
+            0.0,
+            4.28,
+            "this is the end : a message from Universe two"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -12507,6 +12733,22 @@
           ]
         ]
       }
-    ]
+    ],
+    "bulletin": {
+      "type": "talk",
+      "label": "HEY ANAND",
+      "title": "HEY ANAND",
+      "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797502597",
+      "duration": 4.8,
+      "cues": [
+        [
+          0.0,
+          4.28,
+          "this is the end : a message from Universe two"
+        ]
+      ],
+      "id": "1797502597",
+      "at": 1797502597
+    }
   }
 }

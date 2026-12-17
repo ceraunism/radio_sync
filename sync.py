@@ -115,6 +115,69 @@ def load_existing_talks(freq: str) -> list[dict]:
     return list(seen.values())
 
 
+def load_existing_epoch(freq: str) -> int:
+    if not PLAYLIST_FILE.exists():
+        return 0
+    try:
+        data = json.loads(PLAYLIST_FILE.read_text(encoding="utf-8"))
+        return int(data.get(freq, {}).get("epoch") or 0)
+    except Exception:
+        return 0
+
+
+def shuffle_fresh_songs(
+    songs: list[dict], existing_mixed: list[dict], old_epoch: int, now_ts: int
+) -> list[dict]:
+    # Deduplicate by YouTube video ID while preserving first occurrence
+    deduped = []
+    seen_ids = set()
+    for s in songs:
+        sid = s.get("id")
+        if not sid or sid in seen_ids:
+            continue
+        seen_ids.add(sid)
+        deduped.append(s)
+    if len(deduped) <= 1:
+        return deduped
+
+    recent_ids = set()
+    if existing_mixed:
+        old_tot = sum(float(x.get("duration") or 0) for x in existing_mixed) or 1.0
+        pos = ((now_ts - old_epoch) % old_tot + old_tot) % old_tot
+        cur_idx = 0
+        for i, x in enumerate(existing_mixed):
+            dur = float(x.get("duration") or 0)
+            if pos < dur:
+                cur_idx = i
+                break
+            pos -= dur
+        n_old = len(existing_mixed)
+        back_steps = min(60, max(10, n_old // 5))
+        fwd_steps = min(24, max(4, n_old // 12))
+        for offset in range(-back_steps, fwd_steps):
+            it = existing_mixed[(cur_idx + offset) % n_old]
+            if it.get("type") != "talk" and it.get("id"):
+                recent_ids.add(it["id"])
+        top_limit = min(30, max(10, len(deduped) // 5))
+        seen_top = 0
+        for it in existing_mixed:
+            if it.get("type") != "talk" and it.get("id"):
+                recent_ids.add(it["id"])
+                seen_top += 1
+                if seen_top >= top_limit:
+                    break
+
+    fresh = [s for s in deduped if s["id"] not in recent_ids]
+    older = [s for s in deduped if s["id"] in recent_ids]
+    if len(fresh) < max(15, len(deduped) // 5):
+        fresh = list(deduped)
+        older = []
+    rng = random.SystemRandom()
+    rng.shuffle(fresh)
+    rng.shuffle(older)
+    return fresh + older
+
+
 def fetch_youtube_songs(freq: str, playlist_id: str) -> list[dict]:
     url = f"https://youtube.com/playlist?list={playlist_id}"
     cmd = [
@@ -831,10 +894,14 @@ async def build_all():
             mixed = [x for x in existing_mixed if not x.get("is_custom_repeat")]
             custom_to_synth = [c for c in custom_raw if c.get("is_bulletin")]
             ai_to_synth = []
+            station_epoch = load_existing_epoch(freq)
         else:
+            old_epoch = load_existing_epoch(freq)
             songs = load_existing_songs(freq) if fast_mode else []
             if not songs:
                 songs = fetch_youtube_songs(freq, info["playlist_id"])
+            songs = shuffle_fresh_songs(songs, existing_mixed, old_epoch, ts)
+            station_epoch = ts
             custom_to_synth = custom_raw
             station_topics = [
                 shuffled_topics[(topic_cursor + i) % len(shuffled_topics)]
@@ -969,7 +1036,7 @@ async def build_all():
 
         if repeat_item and custom_repeat > 0 and mixed:
             est_total = sum(x["duration"] for x in mixed) + (repeat_item["duration"] * custom_repeat)
-            pos = time.time() % (est_total or 1)
+            pos = ((time.time() - station_epoch) % (est_total or 1))
 
             cur_idx = 0
             for i, x in enumerate(mixed):
@@ -995,6 +1062,8 @@ async def build_all():
                 idx = (idx + 1) % len(mixed)
 
         station_obj = {"name": info["name"], "songs": mixed}
+        if station_epoch > 0:
+            station_obj["epoch"] = station_epoch
         if bulletin:
             station_obj["bulletin"] = bulletin
         output[freq] = station_obj

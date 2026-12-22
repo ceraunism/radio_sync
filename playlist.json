@@ -910,6 +910,21 @@
       },
       {
         "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797966600",
+        "duration": 4.87,
+        "cues": [
+          [
+            0.0,
+            4.35,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "SCIENCE BRIEF",
         "title": "SCIENCE BRIEF",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797957275",
@@ -932,6 +947,21 @@
         "id": "WTwNzhLvRGs",
         "title": "Back Door Man",
         "duration": 213
+      },
+      {
+        "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797966600",
+        "duration": 4.87,
+        "cues": [
+          [
+            0.0,
+            4.35,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -960,6 +990,21 @@
       },
       {
         "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797966600",
+        "duration": 4.87,
+        "cues": [
+          [
+            0.0,
+            4.35,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "WIRE ALERT",
         "title": "WIRE ALERT",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797957275",
@@ -982,6 +1027,21 @@
         "id": "U8Ie9J2Eo5Q",
         "title": "Time of the Season (Mono Version)",
         "duration": 215
+      },
+      {
+        "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797966600",
+        "duration": 4.87,
+        "cues": [
+          [
+            0.0,
+            4.35,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -1010,6 +1070,21 @@
       },
       {
         "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797966600",
+        "duration": 4.87,
+        "cues": [
+          [
+            0.0,
+            4.35,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "CIVIC BULLETIN",
         "title": "CIVIC BULLETIN",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_00.mp3?v=1797957275",
@@ -1032,6 +1107,21 @@
         "id": "-5qqrMu_AZc",
         "title": "Gangsta's Paradise",
         "duration": 241
+      },
+      {
+        "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797966600",
+        "duration": 4.87,
+        "cues": [
+          [
+            0.0,
+            4.35,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -1060,6 +1150,21 @@
       },
       {
         "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797966600",
+        "duration": 4.87,
+        "cues": [
+          [
+            0.0,
+            4.35,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "PUBLIC NOTICE",
         "title": "PUBLIC NOTICE",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_02.mp3?v=1797957275",
@@ -1082,6 +1187,21 @@
         "id": "9OUurVdRGsc",
         "title": "Forever Young (2019 Remaster)",
         "duration": 226
+      },
+      {
+        "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797966600",
+        "duration": 4.87,
+        "cues": [
+          [
+            0.0,
+            4.35,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -1110,6 +1230,21 @@
       },
       {
         "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797966600",
+        "duration": 4.87,
+        "cues": [
+          [
+            0.0,
+            4.35,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "BREAKING",
         "title": "BREAKING",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797957275",
@@ -1132,6 +1267,21 @@
         "id": "DifYW1Jg9hE",
         "title": "Cat Talking to Me (Anthology Version)",
         "duration": 173
+      },
+      {
+        "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797966600",
+        "duration": 4.87,
+        "cues": [
+          [
+            0.0,
+            4.35,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -1160,6 +1310,21 @@
       },
       {
         "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797966600",
+        "duration": 4.87,
+        "cues": [
+          [
+            0.0,
+            4.35,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "SCIENCE BRIEF",
         "title": "SCIENCE BRIEF",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_01.mp3?v=1797957275",
@@ -1182,6 +1347,21 @@
         "id": "ihbLLrMjeYo",
         "title": "Happy Together (Mono)",
         "duration": 173
+      },
+      {
+        "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797966600",
+        "duration": 4.87,
+        "cues": [
+          [
+            0.0,
+            4.35,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -1210,6 +1390,21 @@
       },
       {
         "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797966600",
+        "duration": 4.87,
+        "cues": [
+          [
+            0.0,
+            4.35,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "WIRE ALERT",
         "title": "WIRE ALERT",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_03.mp3?v=1797957275",
@@ -1235,6 +1430,21 @@
       },
       {
         "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797966600",
+        "duration": 4.87,
+        "cues": [
+          [
+            0.0,
+            4.35,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "BREAKING",
         "title": "BREAKING",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/seg_04.mp3?v=1797957275",
@@ -1257,6 +1467,21 @@
         "id": "z5MHBNeNEt4",
         "title": "Reflections of My Life",
         "duration": 257
+      },
+      {
+        "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797966600",
+        "duration": 4.87,
+        "cues": [
+          [
+            0.0,
+            4.35,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -4428,7 +4653,23 @@
         ]
       }
     ],
-    "epoch": 1797957275
+    "epoch": 1797957275,
+    "bulletin": {
+      "type": "talk",
+      "label": "MEOW",
+      "title": "MEOW",
+      "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/88.4/custom_00.mp3?v=1797966600",
+      "duration": 4.87,
+      "cues": [
+        [
+          0.0,
+          4.35,
+          "Hey ai is silently replacing you"
+        ]
+      ],
+      "id": "1797966600",
+      "at": 1797966600
+    }
   },
   "94.2": {
     "name": "Station Two",
@@ -5466,6 +5707,21 @@
       },
       {
         "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797966600",
+        "duration": 4.1,
+        "cues": [
+          [
+            0.0,
+            3.58,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "WIRE ALERT",
         "title": "WIRE ALERT",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/seg_01.mp3?v=1797957275",
@@ -5488,6 +5744,21 @@
         "id": "MbIHaPEgMHI",
         "title": "Deadlines (Hostile)",
         "duration": 262
+      },
+      {
+        "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797966600",
+        "duration": 4.1,
+        "cues": [
+          [
+            0.0,
+            3.58,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -5516,6 +5787,21 @@
       },
       {
         "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797966600",
+        "duration": 4.1,
+        "cues": [
+          [
+            0.0,
+            3.58,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "PUBLIC NOTICE",
         "title": "PUBLIC NOTICE",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/seg_03.mp3?v=1797957275",
@@ -5538,6 +5824,21 @@
         "id": "seJ83vfHoIU",
         "title": "Mary On A Cross",
         "duration": 245
+      },
+      {
+        "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797966600",
+        "duration": 4.1,
+        "cues": [
+          [
+            0.0,
+            3.58,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -5566,6 +5867,21 @@
       },
       {
         "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797966600",
+        "duration": 4.1,
+        "cues": [
+          [
+            0.0,
+            3.58,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "CIVIC BULLETIN",
         "title": "CIVIC BULLETIN",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/seg_00.mp3?v=1797957275",
@@ -5588,6 +5904,21 @@
         "id": "sHlzre5tpRo",
         "title": "Ghosts",
         "duration": 170
+      },
+      {
+        "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797966600",
+        "duration": 4.1,
+        "cues": [
+          [
+            0.0,
+            3.58,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -5616,6 +5947,21 @@
       },
       {
         "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797966600",
+        "duration": 4.1,
+        "cues": [
+          [
+            0.0,
+            3.58,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "SCIENCE BRIEF",
         "title": "SCIENCE BRIEF",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/seg_02.mp3?v=1797957275",
@@ -5638,6 +5984,21 @@
         "id": "t1u--i1c6QE",
         "title": "Morning Sex",
         "duration": 176
+      },
+      {
+        "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797966600",
+        "duration": 4.1,
+        "cues": [
+          [
+            0.0,
+            3.58,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -5666,6 +6027,21 @@
       },
       {
         "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797966600",
+        "duration": 4.1,
+        "cues": [
+          [
+            0.0,
+            3.58,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "BREAKING",
         "title": "BREAKING",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/seg_04.mp3?v=1797957275",
@@ -5688,6 +6064,21 @@
         "id": "nujn6wbr-e8",
         "title": "As It Was",
         "duration": 168
+      },
+      {
+        "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797966600",
+        "duration": 4.1,
+        "cues": [
+          [
+            0.0,
+            3.58,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -5716,6 +6107,21 @@
       },
       {
         "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797966600",
+        "duration": 4.1,
+        "cues": [
+          [
+            0.0,
+            3.58,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "WIRE ALERT",
         "title": "WIRE ALERT",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/seg_01.mp3?v=1797957275",
@@ -5738,6 +6144,21 @@
         "id": "CFl9UFpbfyQ",
         "title": "Au Revoir",
         "duration": 206
+      },
+      {
+        "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797966600",
+        "duration": 4.1,
+        "cues": [
+          [
+            0.0,
+            3.58,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -5766,6 +6187,21 @@
       },
       {
         "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797966600",
+        "duration": 4.1,
+        "cues": [
+          [
+            0.0,
+            3.58,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "PUBLIC NOTICE",
         "title": "PUBLIC NOTICE",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/seg_03.mp3?v=1797957275",
@@ -5791,6 +6227,21 @@
       },
       {
         "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797966600",
+        "duration": 4.1,
+        "cues": [
+          [
+            0.0,
+            3.58,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
+      },
+      {
+        "type": "talk",
         "label": "BREAKING",
         "title": "BREAKING",
         "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/seg_04.mp3?v=1797957275",
@@ -5813,6 +6264,21 @@
         "id": "BRpS93I8_Jk",
         "title": "Runaway",
         "duration": 252
+      },
+      {
+        "type": "talk",
+        "label": "MEOW",
+        "title": "MEOW",
+        "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797966600",
+        "duration": 4.1,
+        "cues": [
+          [
+            0.0,
+            3.58,
+            "Hey ai is silently replacing you"
+          ]
+        ],
+        "is_custom_repeat": true
       },
       {
         "type": "talk",
@@ -11934,6 +12400,22 @@
         ]
       }
     ],
-    "epoch": 1797957275
+    "epoch": 1797957275,
+    "bulletin": {
+      "type": "talk",
+      "label": "MEOW",
+      "title": "MEOW",
+      "audio": "https://raw.githubusercontent.com/ceraunism/radio_sync/main/audio/94.2/custom_00.mp3?v=1797966600",
+      "duration": 4.1,
+      "cues": [
+        [
+          0.0,
+          3.58,
+          "Hey ai is silently replacing you"
+        ]
+      ],
+      "id": "1797966600",
+      "at": 1797966600
+    }
   }
 }

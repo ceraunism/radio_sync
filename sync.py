@@ -249,54 +249,59 @@ async def run_daemon_with_timeout(fn, *args, timeout_s: float = 25.0):
 
 
 TOPIC_DECK = [
-    "postal zip codes & automated mail sorting belts",
-    "highway weigh stations & asphalt expansion joints",
-    "municipal reservoir valves & floodgate gauges",
-    "airport baggage carousels & departure board flaps",
-    "elevator inspection certificates & counterweight shafts",
-    "library Dewey Decimal shelves & overdue microfiche",
-    "freight rail sidings & grain elevator chutes",
-    "parking meter coin vaults & chalk tire marks",
-    "public ferry timetables & harbor foghorns",
-    "courthouse stenographer ribbons & notary seals",
-    "weather balloon telemetry & barometric aneroids",
-    "commercial radio frequency allocations & dead-air timers",
-    "substation transformers & municipal streetlight relays",
-    "customs cargo manifests & shipping container seals",
-    "dental X-ray film badges & clinic waiting chairs",
-    "tectonic survey benchmarks & brass geodetic markers",
-    "greenhouse sprinkler manifolds & botanical seed vaults",
-    "dry-cleaning claim tickets & conveyor garment racks",
-    "automated tollbooth transponders & bridge expansion plates",
-    "observatory dome shutters & atomic clock drift logs",
-    "public swimming pool chlorine meters & lane ropes",
-    "grain futures ticker tape & silo moisture probes",
-    "lighthouse Fresnel lenses & coastal tide staffs",
-    "municipal sidewalk curb ramps & storm drain grates",
-    "office fire-door magnetic latches & stairwell signage",
-    "commercial bakery proof boxes & flour dust collectors",
-    "ski-lift haul cables & avalanche mortar logs",
-    "canal lock sluice gates & barge registration plates",
-    "wind-tunnel pitot tubes & barometric altimeters",
-    "archival microfilm splicers & county deed indexes",
-    "refrigerated warehouse gaskets & pallet barcode scanners",
-    "crosswalk pedestrian buttons & traffic signal relays",
-    "quarry blasting seismographs & gravel conveyor belts",
-    "hospital pneumatic tube canisters & floor wax buffers",
-    "salt-flat land-speed markers & desert rain gauges",
-    "subterranean steam pipes & manhole pressure lids",
-    "fish-hatchery weir counters & river turbidity sensors",
-    "laundromat coin changers & industrial lint traps",
-    "railway crossing bells & third-rail insulator boots",
-    "municipal tree-trimming permits & utility pole tags",
+    "pigeons hanging around outside bakeries",
+    "a broken shopping cart with one loud wobbly wheel",
+    "public bus drivers and missed bus stops",
+    "crosswalk buttons that nobody trusts",
+    "vending machines eating dollar bills",
+    "office microwaves and leftover fish",
+    "elevators where everyone stares at the floor numbers",
+    "umbrellas flipping inside out in light wind",
+    "late-night laundromats and missing single socks",
+    "traffic cones guarding a hole nobody is fixing",
+    "speed bumps built way too tall",
+    "free public Wi-Fi that drops every five minutes",
+    "park benches with one suspiciously wet spot",
+    "squirrels stealing snacks from picnic tables",
+    "escalators turning into normal stairs",
+    "alarm clocks and the five-minute snooze button",
+    "parking tickets issued two minutes early",
+    "coffee shops spelling regular names completely wrong",
+    "noisy ceiling fans spinning at one slow speed",
+    "library books returned three years late",
+    "streetlights flickering on and off all night",
+    "self-checkout machines asking for help on one banana",
+    "automatic sliding doors refusing to open for one person",
+    "grocery store plastic bags that refuse to open",
+    "phone chargers that only work at one exact angle",
+    "restaurant chairs with one short leg",
+    "napkin dispensers giving out either zero or forty napkins",
+    "neighbors mowing the lawn way too early on Sunday",
+    "group chats that explode at two in the morning",
+    "weather forecasts saying light drizzle right before a flood",
+    "shoelaces coming untied ten steps after tying them",
+    "waiting rooms playing the exact same piano song on loop",
+    "refrigerators full of mystery leftovers in old containers",
+    "toaster ovens burning bread on setting two",
+    "public restrooms with sensor faucets that turn off instantly",
+    "sidewalk puddles that somehow soak both socks",
+    "cats sitting on keyboards right before sending an email",
+    "train announcements nobody can actually hear through the speaker",
+    "delivery drivers knocking softly and running away",
+    "dentists asking full life questions while your mouth is wide open",
+    "treadmills nobody uses after the first week of January",
+    "plastic forks snapping in half on salad",
+    "receipts longer than the actual item you bought",
+    "car alarms going off for no reason at midnight",
 ]
 
 ANGLE_DECK = [
-    "Trivializing the Vast: pair an enormous natural, geographic, or astronomical system with an absurdly minor, hyper-specific clerical or millimeter-scale measurement",
-    "Broken Logic / Anti-Humor: treat an entirely ordinary, trivial, or pointless everyday occurrence as an urgent national security or scientific breakthrough",
-    "Sensory / Structural Glitch: assign an unexpected physical state, shelf life, weight, conductivity, or acoustic property to an abstract unit, rule, or category",
-    "Administrative Reclassification: report an impossible bureaucratic recall, expiration, zoning boundary, or inventory audit applied to a fixed law of physics or public utility",
-    "Precision Telemetry Overkill: deliver sterile, multi-instrument scientific confirmation of an observation that accomplishes nothing whatsoever",
+    "Overconfident Official Advice: treat a tiny everyday annoyance like a serious city rule and give calm, deadpan instructions for handling it",
+    "Petty Achievement: report an ordinary object, animal, or minor habit winning an award, getting promoted, or hitting a milestone as if it is major news",
+    "Weirdly Honest Public Notice: write a polite announcement that bluntly admits an awkward, relatable truth everyone usually pretends not to notice",
+    "Low-Stakes Emergency: cover a completely harmless street or household mishap with calm breaking-news urgency and a practical final tip",
+    "Confused Authority: have city officials proudly announce a confident solution that clearly solves nothing or makes the annoyance slightly funnier",
+    "Grudge or Opinion: report a familiar object or local animal acting like it has a strict schedule, a stubborn opinion, or a personal grudge",
 ]
 
 
@@ -314,28 +319,30 @@ def generate_absurd_scripts(
 
     class Segment(BaseModel):
         label: str = Field(
-            description="Short uppercase radio news tag: WIRE ALERT, CIVIC BULLETIN, WEATHER DESK, TRAFFIC, PUBLIC NOTICE, SCIENCE BRIEF, or BREAKING"
+            description="Short uppercase radio tag: LOCAL NEWS, PUBLIC NOTICE, WEATHER DESK, TRAFFIC, CITY UPDATE, SCIENCE BRIEF, or BREAKING"
         )
         lines: list[str] = Field(
-            description="2 to 3 crisp, deadpan AP-News-style sentences read aloud (~10-16 seconds total)."
+            description="2 to 3 short, easy-to-follow deadpan sentences read aloud (~8-14 seconds total)."
         )
 
     class SegmentBatch(BaseModel):
         segments: list[Segment]
 
     sys_instruction = (
-        "You write deadpan, breaking-news radio bulletins that combine the cold, clinical tone of an AP News wire alert "
-        "with experimental, surrealist, and anti-humor logic. "
-        "Pair a real agency, institution, infrastructure, or everyday object with an impossible measurement, a broken rule of reality, "
-        "or an aggressively pointless observation. "
+        "You write short, funny, deadpan radio bulletins for an indie music station. "
+        "The announcer sounds calm, polite, and totally seriousâ€”like a classic local radio newsreaderâ€”while reporting something instantly relatable and quietly ridiculous. "
+        "Think dry comedy everyone gets on the very first listen and smirks at, NOT dense gibberish or sci-fi jargon. "
         "STRICT RULES: "
-        "1) Follow the assigned angle and domain for each bulletin so every bulletin explores a fresh premise. "
-        "2) Format for radio (~10-16 seconds read aloud, 2 to 3 short sentences, ~25-40 words total): "
-        "Sentence 1 delivers the core wire headline; Sentences 2-3 add strictly sterile, matter-of-fact wire follow-up measurements, timestamps, or official status. "
-        "3) Hard Cutoff: NEVER explain why it happened, never give an excuse, and never add a punchline (strictly ban 'due to', 'following', 'sparking', 'because', 'resulting in'). End cold immediately after the final factual statement. "
-        "4) Zero Cute Words: Ban all whimsical, quirky, or wacky adjectives (no 'tiny', 'rogue', 'damp', 'weird', 'zany', 'bizarre', 'silly'). Use strictly cold, clinical, journalistic language. "
-        "5) Banned Overused ClichÃ©s: NEVER mention the color blue, the number seven expiring, days of the week having smell or weight, oceans or galaxies shifting inches/centimeters, or the sun cooling/stopping. Invent completely original premises. "
-        "6) Tone: Completely serious, detached, and literal; never wink at the listener, never use emojis or hashtags, and use plain ASCII punctuation."
+        "1) PLAIN EVERYDAY ENGLISH: Write the way normal people actually talk. Every sentence must be effortless to picture in one second while half-listening to music. "
+        "2) BAN JARGON & WORD SALAD: Never use stiff academic, engineering, or corporate words like "
+        "'resonance', 'spatial', 'telemetry', 'perimeter', 'infrastructure', 'reclassified', 'inventory', 'manifest', "
+        "'acoustic', 'rubric', 'structural', 'hemisphere', 'coefficient', 'protocol', 'authorized', 'remedial', "
+        "'conductivity', 'benchmark', 'continental', 'automated', 'calibration', 'barometric', 'geodetic', 'landmass', 'indexing', 'audit', 'vessel', 'manifold'. "
+        "3) COMEDY STRUCTURE: Keep each bulletin to 2 or 3 crisp sentences (~22-36 words total, max ~15 words per sentence). "
+        "Sentence 1 gives a clear, funny, visual setup everyone recognizes right away. "
+        "Sentence 2 (and optional 3) lands a dry, specific, matter-of-fact punchline, consequence, quote, or unhelpful official advice. "
+        "4) TONE: Stay completely straight-faced and understated. Never explain the joke, never sound wacky or hyper, never use exclamation marks, emojis, hashtags, or filler like 'quirky'/'zany'/'bizarre'. Use plain ASCII punctuation. "
+        "5) NO REPEAT CLICHES: Never recycle tired tropes about colors, numbers expiring, days of the week having smells/weights, oceans shifting inches, or the sun cooling down. Follow your assigned everyday subject and angle."
     )
 
     rng = random.SystemRandom()
@@ -343,7 +350,7 @@ def generate_absurd_scripts(
     angles = [ANGLE_DECK[i % len(ANGLE_DECK)] for i in range(count)]
     rng.shuffle(angles)
     assignments = "\n".join(
-        f"- Segment {i + 1}: Subject = {topics[i % len(topics)]} | Angle = {angles[i]}"
+        f"- Segment {i + 1}: Everyday Topic = {topics[i % len(topics)]} | Comedy Angle = {angles[i]}"
         for i in range(count)
     )
     avoid_block = ""
@@ -354,10 +361,11 @@ def generate_absurd_scripts(
         )
 
     prompt = (
-        f'Generate {count} completely distinct deadpan breaking-news radio wire bulletins for "{station_name}" ({freq} FM).\n'
-        f"Use these exact unique subject/angle assignments:\n{assignments}"
+        f'Write {count} distinct, funny, deadpan radio bulletins for "{station_name}" ({freq} FM).\n'
+        f"Use these exact topic and comedy angle pairings:\n{assignments}"
         f"{avoid_block}\n"
-        "Each bulletin must be 2 to 3 crisp, clinical sentences (about 10-16 seconds read aloud) following all rules strictly."
+        "Read each line in your head: if it sounds like a confusing textbook, an ad, or corporate jargon, rewrite it in simpler, punchier everyday words that make a listener actually smirk. "
+        "2 to 3 short sentences per bulletin (~22-36 words total)."
     )
 
     print(f"[{freq}] Generating {count} AI scripts with gemini-3.5-flash-lite...", flush=True)
